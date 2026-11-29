@@ -36,8 +36,9 @@ function scrollToId(id: string) {
 }
 
 /**
- * Returns an onClick factory for internal links: scrolls smoothly to the top (or to a
- * #hash section) before/after navigating, instead of jumping.
+ * Returns an onClick factory for internal links. Clicking a link to the page you're
+ * already on scrolls smoothly to the top (or to its #hash section); links to other
+ * pages navigate immediately, then smooth-scroll to the #hash if there is one.
  *
  *   const go = useSmoothNav();
  *   <a href="/projects" onClick={go("/projects")}>
@@ -61,9 +62,8 @@ export function useSmoothNav() {
       return;
     }
 
-    smoothScrollTo(0, 600).then(() => {
-      navigate(target);
-      if (hash) setTimeout(() => scrollToId(hash), 350);
-    });
+    // Different page: go straight there (it opens at the top), no scroll-up first
+    navigate(target);
+    if (hash) setTimeout(() => scrollToId(hash), 350);
   };
 }
