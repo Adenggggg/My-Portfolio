@@ -409,6 +409,21 @@ html.theme-switching *::after { transition: none !important; }
 }
 @keyframes ringSpin { to { --ring-angle: 360deg; } }
 
+/* Adeng CoPilot: squash-and-stretch + head shake when he jumps out */
+@keyframes adengJump {
+  0%   { transform: scale(1.08, .86) }
+  35%  { transform: scale(.95, 1.08) rotate(-6deg) }
+  60%  { transform: rotate(5deg) }
+  80%  { transform: rotate(-3deg) }
+  100% { transform: none }
+}
+.adeng-jump { transform-origin: 50% 100%; animation: adengJump .9s cubic-bezier(.34,1.56,.64,1) both; }
+
+/* CoPilot quick-question chips: scrollable row with faded edges */
+.chip-row { scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 24px), transparent); }
+.chip-row::-webkit-scrollbar { display: none; }
+.adeng-title { background-size: 100% 100%; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 35%, transparent)); }
+
 /* Footer link hover: slide + accent dot */
 .footer-link { position: relative; display: inline-flex; align-items: center; transition: color .25s ease, transform .25s ease; }
 .footer-link::before {
@@ -419,7 +434,7 @@ html.theme-switching *::after { transition: none !important; }
 .footer-link:hover::before { width: 12px; margin-right: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret, .scroll-wheel, .avatar-ring, .hero-aurora::before, .hero-aurora::after, .btn-primary::before { animation: none !important; }
+  .caret, .scroll-wheel, .avatar-ring, .adeng-jump, .hero-aurora::before, .hero-aurora::after, .btn-primary::before { animation: none !important; }
   .enter, .marquee-l, .marquee-r, .text-shimmer, .drift, .drift-2, .pulse-glow { animation: none !important; }
   [data-js] [data-reveal]:not(.is-visible) { opacity: 1; }
   [data-js] [data-reveal].is-visible { animation: none; }
