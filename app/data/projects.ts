@@ -6,6 +6,8 @@ export type Project = {
   tags: string[];
   category: string;
   featured?: boolean;
+  /** Static screenshot for sites that block iframes (X-Frame-Options), shown instead of the live preview. */
+  previewImage?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -44,5 +46,15 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/Adenggggg/Unknown",
     tags: ["TypeScript", "React", "Remix"],
     category: "Web App",
+  },
+  {
+    title: "Timon",
+    description:
+      "A personal command center that pulls together your email, messages, and projects, and helps you figure out what you should actually be working on — like a rudder keeping you on course.",
+    link: "https://timon-lyart.vercel.app/",
+    github: "https://github.com/Adenggggg/Timon",
+    tags: ["TypeScript", "React", "Supabase"],
+    category: "Productivity",
+    previewImage: "/previews/timon.png",
   },
 ];

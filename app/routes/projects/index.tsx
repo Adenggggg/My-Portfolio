@@ -18,6 +18,7 @@ const TAG_COLORS: Record<string, { bg: string; text: string }> = {
   HTML: { bg: "#2a1008", text: "#f0804e" },
   Figma: { bg: "#1a1a1a", text: "#a259ff" },
   Remix: { bg: "#1a1a1a", text: "#e8e8e8" },
+  Supabase: { bg: "#0d2419", text: "#3ECF8E" },
 };
 
 function TagPill({ name }: { name: string }) {
@@ -32,9 +33,28 @@ function TagPill({ name }: { name: string }) {
   );
 }
 
-function LivePreview({ url, title }: { url: string; title: string }) {
+function LivePreview({ url, title, image }: { url: string; title: string; image?: string }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+
+  // Sites that send X-Frame-Options: DENY can't be shown in an iframe, so they use a screenshot
+  if (image) {
+    return (
+      <div className="relative aspect-16/10 w-full overflow-hidden" style={{ background: "var(--bg-base)" }}>
+        <img
+          src={image}
+          alt={`${title} preview`}
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14"
+          style={{ background: "linear-gradient(to top, var(--bg-card), transparent)" }}
+        />
+        <LiveBadge />
+      </div>
+    );
+  }
 
   return (
     <div
@@ -60,12 +80,16 @@ function LivePreview({ url, title }: { url: string; title: string }) {
       )}
 
       {failed && (
-        <div
-          className="flex h-full w-full items-center justify-center"
-          style={{ color: "var(--text-4)" }}
-        >
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em]">
-            Preview unavailable — open live site
+        <div className="relative flex h-full w-full flex-col items-center justify-center gap-3 overflow-hidden">
+          <div aria-hidden className="hero-aurora pointer-events-none absolute inset-0 opacity-80" />
+          <span
+            className="relative text-4xl font-bold transition-transform duration-500 group-hover:scale-105"
+            style={{ fontFamily: "'Playfair Display', Georgia, serif", color: "var(--text-1)" }}
+          >
+            {title}
+          </span>
+          <span className="relative font-mono text-[10px] uppercase tracking-[0.16em]" style={{ color: "var(--text-3)" }}>
+            {new URL(url).host} ↗
           </span>
         </div>
       )}
@@ -84,18 +108,24 @@ function LivePreview({ url, title }: { url: string; title: string }) {
         }}
       />
 
-      <div
-        className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-sm"
-        style={{ background: "rgba(0,0,0,0.45)" }}
-      >
-        <span
-          className="h-1.5 w-1.5 rounded-full"
-          style={{ background: "#4ade80", boxShadow: "0 0 6px #4ade80" }}
-        />
-        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/80">
-          Live
-        </span>
-      </div>
+      <LiveBadge />
+    </div>
+  );
+}
+
+function LiveBadge() {
+  return (
+    <div
+      className="pointer-events-none absolute left-3 top-3 flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-sm"
+      style={{ background: "rgba(0,0,0,0.45)" }}
+    >
+      <span
+        className="h-1.5 w-1.5 rounded-full"
+        style={{ background: "#4ade80", boxShadow: "0 0 6px #4ade80" }}
+      />
+      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/80">
+        Live
+      </span>
     </div>
   );
 }
@@ -119,7 +149,7 @@ function ProjectCard({ project }: { project: Project }) {
         background: "var(--bg-card)",
       }}
     >
-      <LivePreview url={project.link} title={project.title} />
+      <LivePreview url={project.link} title={project.title} image={project.previewImage} />
 
       <div className="relative flex flex-1 flex-col justify-between gap-4 p-5">
         <svg
