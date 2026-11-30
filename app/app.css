@@ -424,6 +424,11 @@ html.theme-switching *::after { transition: none !important; }
 .chip-row::-webkit-scrollbar { display: none; }
 .adeng-title { background-size: 100% 100%; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--brand) 35%, transparent)); }
 
+/* GitHub calendar: squares ripple in week by week when the card is revealed */
+@keyframes cellIn { from { opacity: 0; transform: scale(.4) } to { opacity: 1; transform: none } }
+[data-js] [data-reveal].is-visible .contrib-cell { animation: cellIn .45s cubic-bezier(.34,1.56,.64,1) both; animation-delay: var(--cd, 0ms); }
+.contrib-cell:hover { transform: scale(1.25) !important; }
+
 /* Footer link hover: slide + accent dot */
 .footer-link { position: relative; display: inline-flex; align-items: center; transition: color .25s ease, transform .25s ease; }
 .footer-link::before {
@@ -434,7 +439,7 @@ html.theme-switching *::after { transition: none !important; }
 .footer-link:hover::before { width: 12px; margin-right: 8px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .caret, .scroll-wheel, .avatar-ring, .adeng-jump, .hero-aurora::before, .hero-aurora::after, .btn-primary::before { animation: none !important; }
+  .caret, .scroll-wheel, .avatar-ring, .adeng-jump, .contrib-cell, .hero-aurora::before, .hero-aurora::after, .btn-primary::before { animation: none !important; }
   .enter, .marquee-l, .marquee-r, .text-shimmer, .drift, .drift-2, .pulse-glow { animation: none !important; }
   [data-js] [data-reveal]:not(.is-visible) { opacity: 1; }
   [data-js] [data-reveal].is-visible { animation: none; }

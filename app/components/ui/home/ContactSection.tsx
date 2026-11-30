@@ -95,7 +95,7 @@ export function ContactSection() {
 
   return (
     <section id="contact" className="py-24 pb-32">
-      <SectionHeading sub="04 — let's work together">Contact me.</SectionHeading>
+      <SectionHeading sub="05 — let's work together">Contact me.</SectionHeading>
 
       <div
         data-reveal
