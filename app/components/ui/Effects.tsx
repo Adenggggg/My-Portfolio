@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
+import { useClickSounds } from "~/lib/sound";
 
 /**
  * Site-wide interaction layer:
@@ -7,9 +8,11 @@ import { useLocation } from "react-router";
  *  - mouse-tracking spotlight on `.spotlight` cards
  *  - scroll-reveal for `[data-reveal]` elements
  *  - scroll progress (exposed as the --scroll CSS variable)
+ *  - click sound effects (see ~/lib/sound)
  */
 export function Effects() {
   const location = useLocation();
+  useClickSounds();
 
   // Cursor glow + card spotlight
   useEffect(() => {

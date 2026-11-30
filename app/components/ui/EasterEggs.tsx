@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { CONTACT_PREFILL_EVENT } from "~/components/ui/home/ContactForm";
+import { playSound } from "~/lib/sound";
 
 const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
 const SECRET_WORD = "hire";
@@ -91,18 +92,21 @@ export function EasterEggs() {
   }, []);
 
   useEffect(() => {
-    let konamiIndex = 0;
+    let recent: string[] = [];
     let typed = "";
 
     const onKey = (e: KeyboardEvent) => {
-      if (isTyping(e.target)) return;
+      if (isTyping(e.target) || e.repeat) return;
+      // Shift/Caps/etc. fire their own keydown — ignore them so "Shift+B" still counts as "b"
+      if (["Shift", "Control", "Alt", "Meta", "CapsLock"].includes(e.key)) return;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
-      // Konami code
-      konamiIndex = key === KONAMI[konamiIndex] ? konamiIndex + 1 : key === KONAMI[0] ? 1 : 0;
-      if (konamiIndex === KONAMI.length) {
-        konamiIndex = 0;
+      // Konami code: the last 10 keys must match (extra presses before it don't matter)
+      recent = [...recent, key].slice(-KONAMI.length);
+      if (recent.join() === KONAMI.join()) {
+        recent = [];
         fireConfetti();
+        playSound("chime");
         setToast({
           emoji: "🎮",
           title: "Cheat code accepted!",

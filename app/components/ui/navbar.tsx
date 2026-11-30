@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { NavLink } from "react-router";
 import { useTheme } from "~/lib/theme";
 import { useSmoothNav } from "~/lib/smooth-nav";
+import { playSound, useSoundEnabled } from "~/lib/sound";
 
 const navLinks = [
   { label: "Home",     to: "/home"     },
@@ -26,6 +27,15 @@ function SunIcon() {
   );
 }
 
+function SoundIcon({ on }: { on: boolean }) {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+      {on ? <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" /> : <path d="M22 9l-6 6M16 9l6 6" />}
+    </svg>
+  );
+}
+
 function MoonIcon() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -36,6 +46,12 @@ function MoonIcon() {
 
 export default function Navbar() {
   const { theme, toggle } = useTheme();
+  const [soundOn, setSoundOn] = useSoundEnabled();
+  const toggleSound = () => {
+    setSoundOn(!soundOn);
+    // Confirm un-muting with a little pop (muting stays silent)
+    if (!soundOn) setTimeout(() => playSound("pop"), 0);
+  };
   const go = useSmoothNav();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -116,6 +132,20 @@ export default function Navbar() {
 
         {/* ── Desktop right side ── */}
         <div className="hidden md:flex items-center gap-2">
+          {/* Sound toggle */}
+          <button
+            onClick={toggleSound}
+            data-no-sound
+            aria-label={soundOn ? "Mute sound effects" : "Turn on sound effects"}
+            aria-pressed={soundOn}
+            title={soundOn ? "Sound on" : "Sound off"}
+            className="btn btn-icon !h-9 !w-9"
+          >
+            <span key={String(soundOn)} className="flex animate-in fade-in zoom-in-50 duration-300">
+              <SoundIcon on={soundOn} />
+            </span>
+          </button>
+
           {/* Theme toggle */}
           <button
             onClick={(e) => toggle({ x: e.clientX, y: e.clientY })}
@@ -226,6 +256,22 @@ export default function Navbar() {
                 {theme === "dark" ? <SunIcon /> : <MoonIcon />}
               </span>
                 {theme === "dark" ? "Light Mode" : "Dark Mode"}
+              </button>
+
+              {/* Sound toggle mobile */}
+              <button
+                onClick={toggleSound}
+                data-no-sound
+                aria-pressed={soundOn}
+                className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition-all duration-200"
+                style={{
+                  border: "1px solid var(--border-col)",
+                  background: "var(--bg-card2)",
+                  color: "var(--text-2)",
+                }}
+              >
+                <SoundIcon on={soundOn} />
+                {soundOn ? "Sound On" : "Sound Off"}
               </button>
 
               {/* Contact mobile */}

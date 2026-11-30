@@ -8,6 +8,7 @@ import {
 } from "~/data/copilot-faq";
 import { useLocation } from "react-router";
 import { useSmoothNav } from "~/lib/smooth-nav";
+import { playSound } from "~/lib/sound";
 
 type Message = {
   id: number;
@@ -102,6 +103,7 @@ export function Copilot() {
         setPopLine(POP_LINES[pops.current++ % POP_LINES.length]);
         setPopped(true);
         setBubble(true);
+        playSound("boing", { fromGesture: false });
       }, pops.current === 0 ? 4000 : 2500),
     ];
     return () => timers.forEach(clearTimeout);
