@@ -5,10 +5,13 @@ import { artDesigns } from "~/data/art-designs";
 import { DesignTabToggle } from "~/components/ui/design/DesignTabToggle";
 import { DesignsEmptyState } from "~/components/ui/design/DesignsEmptyState";
 import { DesignCard } from "~/components/ui/design/DesignCard";
+import { FigmaCard } from "~/components/ui/design/FigmaCard";
 
 export default function Designs() {
   const [activeTab, setActiveTab] = useState<DesignTab>("figma");
   const items = activeTab === "figma" ? figmaDesigns : artDesigns;
+  // A single Figma file gets the full width; more than one sit side by side
+  const figmaCols = figmaDesigns.length > 1 ? "md:grid-cols-2" : "";
 
   return (
     <div
@@ -58,9 +61,17 @@ export default function Designs() {
 
         {items.length === 0 ? (
           <DesignsEmptyState tab={activeTab} />
+        ) : activeTab === "figma" ? (
+          <div key="figma" className={`grid gap-6 ${figmaCols}`}>
+            {figmaDesigns.map((design, i) => (
+              <div key={design.url} data-reveal style={{ ["--d" as string]: `${(i % 2) * 100}ms` }}>
+                <FigmaCard design={design} />
+              </div>
+            ))}
+          </div>
         ) : (
           <div key={activeTab} className="columns-2 gap-4 space-y-4 md:columns-3">
-            {items.map((design, i) => (
+            {artDesigns.map((design, i) => (
               <div key={`${design.title}-${i}`} data-reveal className="break-inside-avoid" style={{ ["--d" as string]: `${(i % 3) * 90}ms` }}>
                 <DesignCard design={design} />
               </div>

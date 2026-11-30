@@ -91,7 +91,7 @@ export const FAQS: Faq[] = [
     id: "designs",
     keywords: ["design", "art", "figma", "draw", "illustrat", "portrait", "poster", "infographic", "sketch", "graphic", "for design", "photoshop", "illustrator"],
     answer:
-      "Besides code, Adriane draws graphite portraits and makes digital art, posters and infographics. Figma UI work is coming soon too.\n\nSee them on the [Designs page](/designs).",
+      "Adriane designs interfaces in Figma — you can explore the live design files on the Designs page — and also draws graphite portraits, digital art, posters and infographics.\n\nSee them on the [Designs page](/designs).",
   },
   {
     id: "contact",
