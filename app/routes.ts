@@ -8,5 +8,6 @@ export default [
     route("videos", "routes/videos/index.tsx"),
     route("designs", "routes/designs/index.tsx"),
     route("api/contact", "routes/api/contact.ts"),
+    route("api/github-contributions", "routes/api/github-contributions.ts"),
   ]),
 ] satisfies RouteConfig;

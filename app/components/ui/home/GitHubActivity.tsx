@@ -69,10 +69,25 @@ function StatTile({ label, value, suffix, hint }: { label: string; value: number
   );
 }
 
+function useTimeAgo(timestamp: number | null) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 5000);
+    return () => clearInterval(id);
+  }, []);
+  if (!timestamp) return null;
+  const seconds = Math.max(0, Math.round((now - timestamp) / 1000));
+  if (seconds < 10) return "just now";
+  if (seconds < 60) return `${seconds}s ago`;
+  return `${Math.round(seconds / 60)}m ago`;
+}
+
 export function GitHubActivity() {
-  const { days, failed } = useContributions(GITHUB_USERNAME);
+  const { days, failed, updatedAt } = useContributions(GITHUB_USERNAME);
+  const updated = useTimeAgo(updatedAt);
   const scroller = useRef<HTMLDivElement>(null);
-  const [tip, setTip] = useState<{ x: number; y: number; day: ContributionDay } | null>(null);
+  const scrolledToEnd = useRef(false);
+  const [tip, setTip] = useState<{ x: number; y: number; align: "left" | "center" | "right"; day: ContributionDay } | null>(null);
 
   const data = useMemo(() => {
     if (!days?.length) return null;
@@ -87,11 +102,13 @@ export function GitHubActivity() {
     monthLabels.forEach((m, i) => {
       if (m && monthLabels.slice(i + 1, i + 3).some(Boolean)) monthLabels[i] = "";
     });
-    return { weeks, monthLabels, stats: computeStats(days) };
+    return { weeks, monthLabels, stats: computeStats(days), today: days[days.length - 1].date };
   }, [days]);
 
   useEffect(() => {
-    if (data && scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth;
+    if (!data || !scroller.current || scrolledToEnd.current) return;
+    scroller.current.scrollLeft = scroller.current.scrollWidth;
+    scrolledToEnd.current = true;
   }, [data]);
 
   const profile = `https://github.com/${GITHUB_USERNAME}`;
@@ -119,8 +136,16 @@ export function GitHubActivity() {
               <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>
                 Contributions in the last year
               </p>
-              <p className="font-mono text-[11px]" style={{ color: "var(--text-3)" }}>
+              <p className="flex flex-wrap items-center gap-x-2 font-mono text-[11px]" style={{ color: "var(--text-3)" }}>
                 @{GITHUB_USERNAME}
+                <span aria-hidden>·</span>
+                <span className="flex items-center gap-1.5" aria-live="polite">
+                  <span className="relative flex h-1.5 w-1.5">
+                    {updated && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />}
+                    <span className={`relative inline-flex h-1.5 w-1.5 rounded-full ${updated ? "bg-emerald-400" : "bg-amber-400"}`} />
+                  </span>
+                  {updated ? `Live · updated ${updated}` : "Syncing…"}
+                </span>
               </p>
             </div>
           </div>
@@ -187,20 +212,28 @@ export function GitHubActivity() {
                       {data.weeks.map((week, col) => {
                         const day = week[row];
                         if (!day) return <span key={col} />;
+                        const isToday = day.date === data.today;
                         return (
                           <span
                             key={col}
                             className="contrib-cell aspect-square rounded-[3px] transition-transform duration-150 hover:scale-125"
                             style={{
                               background: LEVEL_BG[day.level],
-                              outline: day.level === 0 ? "1px solid var(--border-col)" : "none",
-                              outlineOffset: "-1px",
+                              outline: isToday
+                                ? "1.5px solid var(--brand)"
+                                : day.level === 0
+                                  ? "1px solid var(--border-col)"
+                                  : "none",
+                              outlineOffset: isToday ? "1px" : "-1px",
                               ["--cd" as string]: `${col * 14}ms`,
                             }}
                             onMouseEnter={(e) => {
                               const box = scroller.current!.getBoundingClientRect();
                               const r = e.currentTarget.getBoundingClientRect();
-                              setTip({ x: r.left - box.left + scroller.current!.scrollLeft + r.width / 2, y: r.top - box.top, day });
+                              const x = r.left - box.left + scroller.current!.scrollLeft + r.width / 2;
+                              const fromRight = box.right - r.right;
+                              const align = fromRight < 140 ? "right" : r.left - box.left < 140 ? "left" : "center";
+                              setTip({ x, y: r.top - box.top, align, day });
                             }}
                           />
                         );
@@ -212,17 +245,19 @@ export function GitHubActivity() {
 
               {tip && (
                 <div
-                  className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] shadow-lg"
+                  className={`pointer-events-none absolute z-10 -translate-y-full whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] shadow-lg ${
+                    tip.align === "right" ? "-translate-x-[calc(100%-8px)]" : tip.align === "left" ? "-translate-x-2" : "-translate-x-1/2"
+                  }`}
                   style={{ left: tip.x, top: tip.y - 6, background: "var(--btn-bg)", color: "var(--btn-text)" }}
                 >
                   <strong>{tip.day.count === 0 ? "No" : tip.day.count} contribution{tip.day.count === 1 ? "" : "s"}</strong>{" "}
-                  on {formatDate(tip.day.date)}
+                  {tip.day.date === data.today ? "today" : `on ${formatDate(tip.day.date)}`}
                 </div>
               )}
             </div>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[11px]" style={{ color: "var(--text-3)" }}>
-              <span>Hover a square to see the day.</span>
+              <span>Hover a square to see the day · today is outlined.</span>
               <span className="flex items-center gap-1.5">
                 Less
                 {LEVEL_BG.map((bg, i) => (
