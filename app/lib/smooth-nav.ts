@@ -1,12 +1,11 @@
 import { useLocation, useNavigate } from "react-router";
 
-const NAV_OFFSET = 80; // fixed navbar height
+const NAV_OFFSET = 80;
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/** Animated window scroll with ease-in-out; resolves when finished. */
 export function smoothScrollTo(top: number, maxDuration = 750): Promise<void> {
   return new Promise((resolve) => {
     const start = window.scrollY;
@@ -35,20 +34,11 @@ function scrollToId(id: string) {
   return Promise.resolve();
 }
 
-/**
- * Returns an onClick factory for internal links. Clicking a link to the page you're
- * already on scrolls smoothly to the top (or to its #hash section); links to other
- * pages navigate immediately, then smooth-scroll to the #hash if there is one.
- *
- *   const go = useSmoothNav();
- *   <a href="/projects" onClick={go("/projects")}>
- */
 export function useSmoothNav() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
   return (to: string, after?: () => void) => (e: React.MouseEvent) => {
-    // Let the browser handle new-tab / modified clicks
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     after?.();
@@ -62,7 +52,6 @@ export function useSmoothNav() {
       return;
     }
 
-    // Different page: go straight there (it opens at the top), no scroll-up first
     navigate(target);
     if (hash) setTimeout(() => scrollToId(hash), 350);
   };

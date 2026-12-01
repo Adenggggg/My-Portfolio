@@ -1,6 +1,5 @@
 type PageShellProps = {
   children: React.ReactNode;
-  /** Show a second glow blob in the bottom-right (used on Home). */
   showSecondGlow?: boolean;
 };
 
@@ -10,7 +9,6 @@ export function PageShell({ children, showSecondGlow = false }: PageShellProps) 
       className="relative min-h-screen overflow-hidden transition-colors duration-300"
       style={{ background: "var(--bg-base)", color: "var(--text-1)" }}
     >
-      {/* Grid */}
       <div
         aria-hidden
         className="fixed inset-0 pointer-events-none z-0"
@@ -23,7 +21,6 @@ export function PageShell({ children, showSecondGlow = false }: PageShellProps) 
         }}
       />
 
-      {/* Glow A */}
       <div
         aria-hidden
         className="drift fixed pointer-events-none z-0"
@@ -36,7 +33,6 @@ export function PageShell({ children, showSecondGlow = false }: PageShellProps) 
         }}
       />
 
-      {/* Glow B (optional second glow, e.g. Home page) */}
       {showSecondGlow && (
         <div
           aria-hidden

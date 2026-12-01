@@ -8,7 +8,6 @@ const TOPICS = ["Web App", "UI/UX Design", "Video Edit", "Artwork", "Just saying
 const MAX_MESSAGE = 1000;
 const EMPTY = { name: "", email: "", message: "" };
 
-/** Fired by the "hire" easter egg to drop a message into the form. */
 export const CONTACT_PREFILL_EVENT = "contact-prefill";
 
 export function ContactForm() {
@@ -122,7 +121,6 @@ export function ContactForm() {
 
   return (
     <form onSubmit={submit} noValidate className="relative space-y-5">
-      {/* Topic chips */}
       <div>
         <p className={labelClass} style={{ color: "var(--text-3)" }}>
           What&apos;s it about?
@@ -254,7 +252,6 @@ export function ContactForm() {
         </p>
       </div>
 
-      {/* Toast */}
       <div
         aria-live="polite"
         className={`pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 transition-all duration-300 ${

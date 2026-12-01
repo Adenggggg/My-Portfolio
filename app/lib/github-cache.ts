@@ -1,8 +1,3 @@
-/**
- * GitHub's unauthenticated API allows only 60 requests/hour per IP, so responses are
- * cached in localStorage. Fresh cache is used as-is; when a request fails (e.g. rate
- * limited) the last good response is returned instead, however old.
- */
 const TTL_MS = 60 * 60 * 1000;
 
 type Entry<T> = { at: number; data: T };

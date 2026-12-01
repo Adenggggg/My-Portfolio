@@ -6,7 +6,6 @@ export type Project = {
   tags: string[];
   category: string;
   featured?: boolean;
-  /** Static screenshot for sites that block iframes (X-Frame-Options), shown instead of the live preview. */
   previewImage?: string;
 };
 

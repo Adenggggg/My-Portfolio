@@ -7,7 +7,6 @@ const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "Ar
 const SECRET_WORD = "hire";
 const CONFETTI_COLORS = ["#34d399", "#788cff", "#f472b6", "#fbbf24", "#60a5fa", "#a78bfa"];
 
-/** Small canvas confetti burst — no dependencies. */
 function fireConfetti() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const canvas = document.createElement("canvas");
@@ -72,7 +71,6 @@ export function EasterEggs() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  // Hello, fellow dev 👋
   useEffect(() => {
     const w = window as unknown as { __adrianeGreeted?: boolean };
     if (w.__adrianeGreeted) return;
@@ -97,11 +95,9 @@ export function EasterEggs() {
 
     const onKey = (e: KeyboardEvent) => {
       if (isTyping(e.target) || e.repeat) return;
-      // Shift/Caps/etc. fire their own keydown — ignore them so "Shift+B" still counts as "b"
       if (["Shift", "Control", "Alt", "Meta", "CapsLock"].includes(e.key)) return;
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
 
-      // Konami code: the last 10 keys must match (extra presses before it don't matter)
       recent = [...recent, key].slice(-KONAMI.length);
       if (recent.join() === KONAMI.join()) {
         recent = [];
@@ -115,7 +111,6 @@ export function EasterEggs() {
         return;
       }
 
-      // Secret word
       if (key.length === 1) {
         typed = (typed + key).slice(-SECRET_WORD.length);
         if (typed === SECRET_WORD) {

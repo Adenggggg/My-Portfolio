@@ -5,7 +5,6 @@ export type ContributionDay = { date: string; count: number; level: 0 | 1 | 2 | 
 
 type ApiResponse = { total: Record<string, number>; contributions: ContributionDay[] };
 
-/** Last year of GitHub contributions (public API — GitHub's own needs an auth token). */
 export function useContributions(username: string) {
   const [days, setDays] = useState<ContributionDay[] | null>(null);
   const [failed, setFailed] = useState(false);

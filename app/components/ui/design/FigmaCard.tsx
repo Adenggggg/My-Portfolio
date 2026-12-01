@@ -3,7 +3,6 @@ import { useTheme } from "~/lib/theme";
 import { figmaEmbedUrl, type FigmaDesign } from "~/data/figma-designs";
 import { FigmaIcon } from "~/components/ui/design/icons";
 
-// Figma's own canvas colours, so the poster blends into the live embed when it takes over
 const FIGMA_CANVAS = { dark: "#2c2c2c", light: "#f5f5f5" } as const;
 
 function LiveBadge() {
@@ -18,7 +17,6 @@ function LiveBadge() {
   );
 }
 
-/** Full-screen, fully interactive Figma viewer (pan, zoom, switch pages). */
 function FigmaViewer({ design, onClose }: { design: FigmaDesign; onClose: () => void }) {
   const { theme } = useTheme();
 
@@ -102,7 +100,6 @@ export function FigmaCard({ design }: { design: FigmaDesign }) {
         className="spotlight lift group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl"
         style={{ border: "1px solid var(--border-col)", background: "var(--bg-card)" }}
       >
-        {/* Live preview */}
         <div className="relative aspect-16/10 w-full overflow-hidden" style={{ background: FIGMA_CANVAS[theme] }}>
           <iframe
             key={theme}
@@ -110,11 +107,9 @@ export function FigmaCard({ design }: { design: FigmaDesign }) {
             title={`${design.title} preview`}
             loading="lazy"
             tabIndex={-1}
-            // Figma reports "loaded" before its canvas paints, so keep the poster up a moment longer
             onLoad={() => setTimeout(() => setReady(true), 3500)}
             className="pointer-events-none absolute inset-0 h-full w-full border-0"
           />
-          {/* Poster / loading state until the live embed has painted */}
           <div
             className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`}
             style={{ background: FIGMA_CANVAS[theme] }}
@@ -126,7 +121,6 @@ export function FigmaCard({ design }: { design: FigmaDesign }) {
             )}
           </div>
 
-          {/* Hover call-to-action */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/35">
             <span className="flex translate-y-2 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
               Explore design
@@ -143,7 +137,6 @@ export function FigmaCard({ design }: { design: FigmaDesign }) {
           <LiveBadge />
         </div>
 
-        {/* Info */}
         <div className="relative flex flex-1 flex-col justify-between gap-4 p-5">
           <div className="space-y-2.5">
             {design.category && (

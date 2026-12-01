@@ -7,7 +7,6 @@ import { useAnimatedCount } from "~/hooks/useAnimatedCount";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const DAY_LABELS = ["", "Mon", "", "Wed", "", "Fri", ""];
 
-// Emerald scale mixed into the card colour, so it works in both themes
 const LEVEL_BG = [
   "var(--bg-card3)",
   "color-mix(in srgb, var(--brand-2) 30%, var(--bg-card3))",
@@ -33,7 +32,6 @@ function computeStats(days: ContributionDay[]) {
     run = d.count > 0 ? run + 1 : 0;
     longest = Math.max(longest, run);
   }
-  // Current streak: count back from today (today itself may still be empty)
   let current = 0;
   for (let i = days.length - 1; i >= 0; i--) {
     if (days[i].count > 0) current++;
@@ -44,7 +42,6 @@ function computeStats(days: ContributionDay[]) {
   return { total, longest, current, best };
 }
 
-/** Columns of 7 days (Sun→Sat), padded so the first column starts on Sunday. */
 function toWeeks(days: ContributionDay[]) {
   const padded: (ContributionDay | null)[] = [...Array(parseDate(days[0].date).getDay()).fill(null), ...days];
   const weeks: (ContributionDay | null)[][] = [];
@@ -80,7 +77,6 @@ export function GitHubActivity() {
   const data = useMemo(() => {
     if (!days?.length) return null;
     const weeks = toWeeks(days);
-    // Label a column when its month differs from the previous column's
     let prev = -1;
     const monthLabels = weeks.map((w) => {
       const month = parseDate(w.find(Boolean)!.date).getMonth();
@@ -88,14 +84,12 @@ export function GitHubActivity() {
       prev = month;
       return MONTHS[month];
     });
-    // Like GitHub: drop a label if the next month starts within 2 weeks (they'd overlap)
     monthLabels.forEach((m, i) => {
       if (m && monthLabels.slice(i + 1, i + 3).some(Boolean)) monthLabels[i] = "";
     });
     return { weeks, monthLabels, stats: computeStats(days) };
   }, [days]);
 
-  // On narrow screens the calendar scrolls sideways — start at the most recent weeks
   useEffect(() => {
     if (data && scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth;
   }, [data]);
@@ -111,7 +105,6 @@ export function GitHubActivity() {
         className="spotlight relative overflow-hidden rounded-3xl p-5 md:p-8"
         style={{ border: "1px solid var(--border-col)", background: "var(--bg-card)", boxShadow: "var(--shadow-card)" }}
       >
-        {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span
@@ -158,7 +151,6 @@ export function GitHubActivity() {
           </div>
         ) : (
           <>
-            {/* Stats */}
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
               <StatTile label="Contributions" value={data.stats.total} />
               <StatTile label="Current streak" value={data.stats.current} suffix={data.stats.current === 1 ? "day" : "days"} />
@@ -170,14 +162,12 @@ export function GitHubActivity() {
               />
             </div>
 
-            {/* Calendar */}
             <div ref={scroller} className="relative mt-6 overflow-x-auto pb-2" onMouseLeave={() => setTip(null)}>
               <div className="min-w-[680px]">
                 <div
                   className="grid gap-[3px]"
                   style={{ gridTemplateColumns: `28px repeat(${data.weeks.length}, minmax(0, 1fr))` }}
                 >
-                  {/* Month row */}
                   <span />
                   {data.monthLabels.map((m, i) => (
                     <span key={i} className="relative h-4">
@@ -189,7 +179,6 @@ export function GitHubActivity() {
                     </span>
                   ))}
 
-                  {/* 7 rows: day label + one cell per week */}
                   {DAY_LABELS.map((label, row) => (
                     <div key={row} className="contents">
                       <span className="flex items-center font-mono text-[10px]" style={{ color: "var(--text-3)" }}>
@@ -221,7 +210,6 @@ export function GitHubActivity() {
                 </div>
               </div>
 
-              {/* Tooltip */}
               {tip && (
                 <div
                   className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] shadow-lg"
@@ -233,7 +221,6 @@ export function GitHubActivity() {
               )}
             </div>
 
-            {/* Footer: legend */}
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[11px]" style={{ color: "var(--text-3)" }}>
               <span>Hover a square to see the day.</span>
               <span className="flex items-center gap-1.5">

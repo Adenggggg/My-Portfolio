@@ -15,7 +15,6 @@ type Message = {
   from: "user" | "bot";
   text: string;
   action?: Faq["action"];
-  /** Clickable follow-up questions (used by "All questions") */
   questions?: string[];
 };
 
@@ -30,10 +29,8 @@ const ALL_QUESTIONS = "All questions";
 
 const SECRET_PROMPT = "Want me to tell you a secret?";
 
-// What Adeng shouts when he jumps out (one per page visit)
 const POP_LINES = ["Boo! 👀", "Surprise! Need a hand?", "Psst… want to know a secret?", "Hey! Ask me anything 👋"];
 
-/** Renders **bold**, *italic*, [links](url), "- " bullets and newlines. */
 function RichText({ text, onInternalLink }: { text: string; onInternalLink: (to: string) => (e: React.MouseEvent) => void }) {
   const renderInline = (line: string) =>
     line.split(/(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
@@ -80,7 +77,7 @@ function RichText({ text, onInternalLink }: { text: string; onInternalLink: (to:
 
 export function Copilot() {
   const [open, setOpen] = useState(false);
-  const [popped, setPopped] = useState(false); // Adeng is out of hiding (stays out until the page changes)
+  const [popped, setPopped] = useState(false);
   const [bubble, setBubble] = useState(false);
   const [popLine, setPopLine] = useState(POP_LINES[0]);
   const pops = useRef(0);
@@ -94,7 +91,6 @@ export function Copilot() {
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const go = useSmoothNav();
 
-  // Each page: start hidden, then suddenly jump out once and stay until the visitor leaves the page
   useEffect(() => {
     setPopped(false);
     setBubble(false);
@@ -109,7 +105,6 @@ export function Copilot() {
     return () => timers.forEach(clearTimeout);
   }, [pathname]);
 
-  // The speech bubble only lingers for a few seconds after each appearance
   useEffect(() => {
     if (!bubble) return;
     const t = setTimeout(() => setBubble(false), 5000);
@@ -167,7 +162,6 @@ export function Copilot() {
 
   return (
     <>
-      {/* ── Adeng (hidden, then jumps out and stays) ── */}
       <button
         type="button"
         onClick={() => setOpen(true)}
@@ -184,7 +178,6 @@ export function Copilot() {
             : "pointer-events-none translate-y-[110%] transition-transform duration-300 ease-in"
         }`}
       >
-        {/* Speech bubble */}
         <span
           className={`pointer-events-none absolute bottom-[78%] right-[70%] whitespace-nowrap rounded-2xl rounded-br-sm px-3 py-2 text-xs font-semibold shadow-lg transition-all duration-300 ${
             bubble && popped && !open ? "translate-y-0 scale-100 opacity-100 delay-200" : "translate-y-2 scale-90 opacity-0"
@@ -206,7 +199,6 @@ export function Copilot() {
         />
       </button>
 
-      {/* ── Chat panel ── */}
       {open && (
         <div
           role="dialog"
@@ -214,7 +206,6 @@ export function Copilot() {
           className="fixed bottom-3 right-3 z-[58] flex h-[min(640px,calc(100dvh-5rem))] w-[min(400px,calc(100vw-1.5rem))] origin-bottom-right flex-col overflow-hidden rounded-2xl shadow-2xl animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-300 md:bottom-6 md:right-6"
           style={{ border: "1px solid var(--border-hov)", background: "var(--bg-card)", color: "var(--text-2)" }}
         >
-          {/* Header */}
           <div className="flex items-center gap-2.5 px-4 py-3" style={{ borderBottom: "1px solid var(--border-col)" }}>
             <span className="text-lg leading-none" style={{ color: "var(--brand)" }}>✻</span>
             <p className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>
@@ -233,7 +224,6 @@ export function Copilot() {
             </button>
           </div>
 
-          {/* Scrollable body */}
           <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 pb-4 pt-3 text-sm leading-relaxed">
             <div className="flex flex-col items-center">
               <img src="/copilot/adeng.webp" alt="" className="h-14 w-auto drop-shadow-md" />
@@ -267,7 +257,6 @@ export function Copilot() {
               </button>
             </div>
 
-            {/* Intro */}
             <div
               className="mt-4 rounded-xl p-4"
               style={{ border: "1px solid color-mix(in srgb, var(--brand) 45%, transparent)" }}
@@ -284,7 +273,6 @@ export function Copilot() {
               </p>
             </div>
 
-            {/* Suggestions (until the conversation starts) */}
             {messages.length === 0 && (
               <div className="mt-5">
                 <p className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-1)" }}>
@@ -310,7 +298,6 @@ export function Copilot() {
               </div>
             )}
 
-            {/* Conversation */}
             <div className="mt-4 flex flex-col gap-3">
               {messages.map((m) =>
                 m.from === "user" ? (
@@ -378,9 +365,7 @@ export function Copilot() {
             </div>
           </div>
 
-          {/* Input */}
           <div className="px-3 pb-2 pt-1">
-            {/* Quick questions — keep the other FAQs one tap away once the chat has started */}
             {messages.length > 0 && (
               <div className="chip-row -mx-3 mb-2 flex gap-2 overflow-x-auto px-3 pb-1 pt-1">
                 {[ALL_QUESTIONS, ...questions.filter((q) => !askedQuestions.has(q))].map((q) => (

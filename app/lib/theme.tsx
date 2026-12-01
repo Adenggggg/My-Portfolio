@@ -20,8 +20,6 @@ function applyTheme(theme: Theme) {
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  // Start from the server default, then sync with what the inline script in root.tsx already applied
-  // (avoids a hydration mismatch on the toggle icon).
   const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
@@ -42,7 +40,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       return;
     }
 
-    // Circular reveal that grows out of the toggle button
     const root = document.documentElement;
     const x = origin?.x ?? window.innerWidth - 40;
     const y = origin?.y ?? 40;

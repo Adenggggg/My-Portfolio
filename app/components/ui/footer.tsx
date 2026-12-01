@@ -20,7 +20,6 @@ export default function Footer() {
   const year = new Date().getFullYear();
   const go = useSmoothNav();
   const { pathname } = useLocation();
-  // Home already ends with the full contact section, so the CTA card would repeat it
   const showCta = pathname !== "/home";
 
   return (
@@ -28,7 +27,6 @@ export default function Footer() {
       className="relative overflow-hidden transition-colors duration-300"
       style={{ borderTop: "1px solid var(--border-col)", background: "var(--bg-base)" }}
     >
-      {/* Grid */}
       <div
         aria-hidden
         className="absolute inset-0 pointer-events-none"
@@ -40,7 +38,6 @@ export default function Footer() {
         }}
       />
 
-      {/* Glow */}
       <div
         aria-hidden
         className="drift absolute bottom-0 left-1/2 -translate-x-1/2 pointer-events-none"
@@ -52,7 +49,6 @@ export default function Footer() {
       />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 md:px-8">
-        {/* CTA card */}
         {showCta && (
           <div
             data-reveal
@@ -87,9 +83,7 @@ export default function Footer() {
           </div>
         )}
 
-        {/* Main row */}
         <div className="grid gap-12 py-14 md:grid-cols-[1.6fr_1fr_1fr]">
-          {/* Brand */}
           <div className="max-w-xs">
             <div className="mb-4 flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
@@ -121,7 +115,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Pages */}
           <div>
             <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: "var(--text-4)" }}>
               Pages
@@ -142,7 +135,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: "var(--text-4)" }}>
               Connect
@@ -178,7 +170,6 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div
           className="flex flex-col items-center justify-between gap-4 py-6 md:flex-row"
           style={{ borderTop: "1px solid var(--border-col)" }}

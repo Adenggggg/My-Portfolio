@@ -1,16 +1,10 @@
 import { PROJECTS } from "~/data/projects";
 import { TECH_STACK } from "~/data/tech-stack";
 
-/**
- * Adeng CoPilot answers from this list — no AI model, so it never makes things up.
- * Each entry is matched by keywords/phrases in the visitor's question; the entry with the
- * most hits wins. Answers support **bold**, [links](/path or https://…), "- " bullets and newlines.
- */
 export type Faq = {
   id: string;
   keywords: string[];
   answer: string;
-  /** Optional button shown under the answer */
   action?: { label: string; to: string };
 };
 
@@ -163,7 +157,6 @@ export const HELP_ANSWER =
   "- Tap **☰ All questions** (or type **/faq**) to see everything I know\n" +
   "- **/clear** starts over · **Esc** closes me";
 
-/** Questions offered on each page (chips, "All questions" and "Try asking"). Visitors can still type anything. */
 const PAGE_QUESTIONS: Record<string, string[]> = {
   "/home": [
     "What does Adriane do?",
@@ -196,7 +189,6 @@ export function questionsFor(pathname: string) {
   return PAGE_QUESTIONS[pathname] ?? PAGE_QUESTIONS["/home"];
 }
 
-/** Words too common to count as a match on their own */
 const STOP = new Set(["what", "is", "the", "a", "an", "to", "of", "me", "about", "can", "how", "do", "does", "his", "her", "their", "i", "and"]);
 
 export function findAnswer(question: string): Faq | null {
@@ -209,14 +201,13 @@ export function findAnswer(question: string): Faq | null {
     let score = 0;
     for (const kw of faq.keywords) {
       if (kw.includes(" ")) {
-        if (q.includes(` ${kw}`)) score += 3; // phrases are strong signals
+        if (q.includes(` ${kw}`)) score += 3;
       } else if (words.has(kw)) {
         score += kw.length > 2 ? 2 : 1;
       } else if (kw.length > 4 && [...words].some((w) => w.startsWith(kw))) {
-        score += 1; // stem match, e.g. "illustrat" → "illustrations"
+        score += 1;
       }
     }
-    // Project names beat generic topics ("tell me about timon" → Timon, not About)
     if (faq.id.startsWith("project-") && score > 0) score += 2;
     if (score > bestScore) {
       best = faq;

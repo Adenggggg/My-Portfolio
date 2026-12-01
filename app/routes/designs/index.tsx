@@ -10,7 +10,6 @@ import { FigmaCard } from "~/components/ui/design/FigmaCard";
 export default function Designs() {
   const [activeTab, setActiveTab] = useState<DesignTab>("figma");
   const items = activeTab === "figma" ? figmaDesigns : artDesigns;
-  // A single Figma file gets the full width; more than one sit side by side
   const figmaCols = figmaDesigns.length > 1 ? "md:grid-cols-2" : "";
 
   return (
@@ -39,7 +38,6 @@ export default function Designs() {
       />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 pb-24 pt-36 md:px-8">
-        {/* Header */}
         <div className="enter enter-1 mb-14">
           <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: "var(--text-3)" }}>
             Portfolio — UI &amp; Visual Work

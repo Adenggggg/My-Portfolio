@@ -12,7 +12,6 @@ export type Repo = {
   language: string | null;
 };
 
-// Shown when GitHub is unreachable and nothing is cached, so the section is never empty
 const FALLBACK_REPOS: Repo[] = PROJECTS.map((p, i) => ({
   id: -(i + 1),
   name: p.title,

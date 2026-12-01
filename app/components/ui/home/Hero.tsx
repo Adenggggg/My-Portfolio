@@ -4,7 +4,6 @@ import { useAnimatedCount } from "~/hooks/useAnimatedCount";
 import { useSmoothNav } from "~/lib/smooth-nav";
 import { useEffect, useState } from "react";
 
-// What the avatar says when you keep poking it
 const POKE_LINES: Record<number, string> = {
   3: "Hey, that tickles 😆",
   5: "I'm a picture, not a button.",
@@ -13,7 +12,6 @@ const POKE_LINES: Record<number, string> = {
   15: "…you really have nothing to do, huh?",
 };
 
-// Cycled by the typewriter under the name
 const ROLES = ["beautiful interfaces.", "full-stack web apps.", "cinematic videos.", "hand-drawn art."];
 
 function usePokes() {
@@ -90,17 +88,14 @@ export function Hero() {
 
   return (
     <section className="relative flex min-h-[min(100svh,1000px)] flex-col items-center justify-center pb-28 pt-28 text-center">
-      {/* Soft color aurora behind the content */}
       <div aria-hidden className="hero-aurora pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[min(1000px,100vw)] -translate-x-1/2 -translate-y-1/2" />
 
       <div className="relative flex flex-col items-center">
-        {/* Avatar */}
         <div
           className="enter enter-1 relative z-10 h-24 w-24 cursor-pointer select-none md:h-28 md:w-28"
           onClick={poke}
           title="Don't poke me"
         >
-          {/* Speech bubble */}
           <div
             aria-live="polite"
             className={`pointer-events-none absolute left-1/2 top-full z-20 mt-3 -translate-x-1/2 whitespace-nowrap rounded-xl px-3 py-2 text-xs font-medium shadow-lg transition-all duration-300 ${
@@ -137,7 +132,6 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Available badge */}
         <div
           className="enter enter-2 mt-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 backdrop-blur-md"
           style={{ border: "1px solid var(--border-col)", background: "color-mix(in srgb, var(--bg-card) 70%, transparent)" }}
@@ -171,7 +165,6 @@ export function Hero() {
           the first Figma frame to the final deploy.
         </p>
 
-        {/* Buttons */}
         <div className="enter enter-6 mt-9 flex flex-wrap items-center justify-center gap-3">
           <a href="/projects" onClick={go("/projects")} className="btn btn-primary btn-shine px-6 py-3 text-sm">
             View Projects
@@ -201,7 +194,6 @@ export function Hero() {
           ))}
         </div>
 
-        {/* Stats */}
         <div
           className="stat-divide enter enter-7 mt-12 grid grid-cols-2 gap-y-4 rounded-2xl px-2 py-4 backdrop-blur-md sm:grid-cols-4"
           style={{
@@ -217,7 +209,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Scroll cue */}
       <a
         href="#about"
         onClick={go("/home#about")}

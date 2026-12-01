@@ -37,7 +37,6 @@ function LivePreview({ url, title, image }: { url: string; title: string; image?
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
 
-  // Sites that send X-Frame-Options: DENY can't be shown in an iframe, so they use a screenshot
   if (image) {
     return (
       <div className="relative aspect-16/10 w-full overflow-hidden" style={{ background: "var(--bg-base)" }}>

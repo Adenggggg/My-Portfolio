@@ -1,13 +1,5 @@
-/**
- * Figma files shown live on the Designs → Figma tab.
- *
- * To add one: in Figma click Share → set "Anyone with the link" to "can view",
- * copy the link, and add an entry below. `poster` is optional — a static image
- * shown while the live embed loads (export a frame, put it in public/figma/).
- */
 export type FigmaDesign = {
   title: string;
-  /** The normal Figma share link (figma.com/design/…, /file/… or /proto/…) */
   url: string;
   description?: string;
   category?: string;
@@ -30,14 +22,12 @@ export const figmaDesigns: FigmaDesign[] = [
   },
 ];
 
-/** Turns a Figma share link into its official embed URL. */
 export function figmaEmbedUrl(url: string, theme: "dark" | "light", { interactive = false } = {}) {
   const u = new URL(url);
   const params = new URLSearchParams({ "embed-host": "share", theme });
   const node = u.searchParams.get("node-id");
   if (node) params.set("node-id", node);
   if (!interactive) {
-    // Clean preview for the card: no footer bar or page picker
     params.set("footer", "false");
     params.set("page-selector", "false");
     params.set("viewport-controls", "false");

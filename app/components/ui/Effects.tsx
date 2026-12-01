@@ -2,19 +2,10 @@ import { useEffect } from "react";
 import { useLocation } from "react-router";
 import { useClickSounds } from "~/lib/sound";
 
-/**
- * Site-wide interaction layer:
- *  - cursor glow over the grid background
- *  - mouse-tracking spotlight on `.spotlight` cards
- *  - scroll-reveal for `[data-reveal]` elements
- *  - scroll progress (exposed as the --scroll CSS variable)
- *  - click sound effects (see ~/lib/sound)
- */
 export function Effects() {
   const location = useLocation();
   useClickSounds();
 
-  // Cursor glow + card spotlight
   useEffect(() => {
     const root = document.documentElement;
     let frame = 0;
@@ -38,7 +29,6 @@ export function Effects() {
     };
   }, []);
 
-  // Scroll progress
   useEffect(() => {
     const root = document.documentElement;
     const onScroll = () => {
@@ -54,9 +44,6 @@ export function Effects() {
     };
   }, []);
 
-  // Scroll reveal — a plain position check (IntersectionObserver missed elements that moved
-  // into view through layout shifts, e.g. cards growing once their previews load).
-  // Re-checks on scroll, resize, DOM changes (async GitHub repos) and late layout settling.
   useEffect(() => {
     let frame = 0;
     const check = () => {

@@ -24,7 +24,6 @@ export function DesignCard({ design }: { design: Design }) {
         }`}
       />
 
-      {/* Title + category — hidden until hover (desktop) or tap (touch) */}
       <div
         className={`pointer-events-none absolute inset-0 flex items-end justify-between p-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100 ${
           revealed ? "opacity-100" : ""

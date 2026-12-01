@@ -10,7 +10,6 @@ export function RepoCard({ repo }: { repo: Repo }) {
       className="spotlight lift group relative flex h-full flex-col overflow-hidden rounded-2xl"
       style={{ border: "1px solid var(--border-col)", background: "var(--bg-card)" }}
     >
-      {/* Title bar with traffic-light dots */}
       <div className="flex items-center gap-1.5 px-4 py-3" style={{ borderBottom: "1px solid var(--border-col)" }}>
         <span className="h-2.5 w-2.5 rounded-full" style={{ background: "#ff5f56" }} aria-hidden="true" />
         <span className="h-2.5 w-2.5 rounded-full" style={{ background: "#ffbd2e" }} aria-hidden="true" />
@@ -26,7 +25,6 @@ export function RepoCard({ repo }: { repo: Repo }) {
         </div>
       </div>
 
-      {/* Header content */}
       <div className="px-5 pt-4">
         <h3 className="text-base font-semibold transition-transform duration-300 group-hover:translate-x-0.5" style={{ color: "var(--text-1)" }}>
           {repo.name}
@@ -67,7 +65,6 @@ export function RepoCard({ repo }: { repo: Repo }) {
         )}
       </div>
 
-      {/* Code panel */}
       <div className="p-5 pt-4">
         <div
           className="rounded-xl p-4 font-mono text-xs leading-relaxed break-all"

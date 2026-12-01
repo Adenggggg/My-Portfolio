@@ -49,7 +49,6 @@ export default function Navbar() {
   const [soundOn, setSoundOn] = useSoundEnabled();
   const toggleSound = () => {
     setSoundOn(!soundOn);
-    // Confirm un-muting with a little pop (muting stays silent)
     if (!soundOn) setTimeout(() => playSound("pop"), 0);
   };
   const go = useSmoothNav();
@@ -73,7 +72,6 @@ export default function Navbar() {
     return () => window.removeEventListener("resize", onResize);
   }, []);
 
-  // Measure the real content height whenever the menu opens or the theme label changes
   useEffect(() => {
     if (menuRef.current) setMenuHeight(menuRef.current.scrollHeight);
   }, [menuOpen, theme]);
@@ -91,7 +89,6 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 md:px-8">
 
-        {/* ── Logo ── */}
         <NavLink
           to="/home"
           onClick={go("/home")}
@@ -102,7 +99,6 @@ export default function Navbar() {
           adriane<span style={{ color: "var(--text-3)" }}>.</span>
         </NavLink>
 
-        {/* ── Desktop links ── */}
         <ul className="hidden items-center gap-0.5 md:flex">
           {navLinks.map((link) => (
             <li key={link.label}>
@@ -130,9 +126,7 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* ── Desktop right side ── */}
         <div className="hidden md:flex items-center gap-2">
-          {/* Sound toggle */}
           <button
             onClick={toggleSound}
             data-no-sound
@@ -146,7 +140,6 @@ export default function Navbar() {
             </span>
           </button>
 
-          {/* Theme toggle */}
           <button
             onClick={(e) => toggle({ x: e.clientX, y: e.clientY })}
             aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
@@ -157,7 +150,6 @@ export default function Navbar() {
               </span>
           </button>
 
-          {/* Contact CTA */}
           <a href="/home#contact" onClick={go("/home#contact")} className="btn btn-primary btn-shine px-4 py-2 text-xs">
             Contact Me
             <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
@@ -166,7 +158,6 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* ── Mobile hamburger ── */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
@@ -192,7 +183,6 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* ── Scroll progress ── */}
       <div
         aria-hidden
         className="absolute bottom-0 left-0 h-px w-full origin-left"
@@ -204,7 +194,6 @@ export default function Navbar() {
         }}
       />
 
-      {/* ── Mobile menu ── */}
       <div
         className="overflow-hidden transition-all duration-300 md:hidden"
         style={{ maxHeight: menuOpen ? `${menuHeight}px` : "0px", opacity: menuOpen ? 1 : 0 }}
@@ -242,7 +231,6 @@ export default function Navbar() {
             ))}
 
             <div className="mt-2 flex flex-col gap-2" style={{ borderTop: "1px solid var(--border-col)", paddingTop: "12px" }}>
-              {/* Theme toggle mobile */}
               <button
                 onClick={(e) => { toggle({ x: e.clientX, y: e.clientY }); setMenuOpen(false); }}
                 className="flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm transition-all duration-200"
@@ -258,7 +246,6 @@ export default function Navbar() {
                 {theme === "dark" ? "Light Mode" : "Dark Mode"}
               </button>
 
-              {/* Sound toggle mobile */}
               <button
                 onClick={toggleSound}
                 data-no-sound
@@ -274,7 +261,6 @@ export default function Navbar() {
                 {soundOn ? "Sound On" : "Sound Off"}
               </button>
 
-              {/* Contact mobile */}
               <a
                 href="/home#contact"
                 onClick={go("/home#contact", () => setMenuOpen(false))}

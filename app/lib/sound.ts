@@ -32,7 +32,6 @@ export function setMuted(muted: boolean) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-/** A single enveloped oscillator note. */
 function tone(
   ac: AudioContext,
   { type = "sine", from, to = from, start = 0, duration, volume }: {
@@ -59,26 +58,25 @@ export function playSound(kind: SoundKind, { fromGesture = true } = {}) {
   if (!ac || ac.state !== "running" && !fromGesture) return;
 
   switch (kind) {
-    case "tick": // soft click for regular buttons & links
+    case "tick":
       tone(ac, { type: "triangle", from: 1800, to: 1100, duration: 0.045, volume: 0.05 });
       break;
-    case "pop": // rounder pop for primary buttons
+    case "pop":
       tone(ac, { type: "sine", from: 720, to: 320, duration: 0.09, volume: 0.09 });
       tone(ac, { type: "triangle", from: 1500, to: 900, duration: 0.03, volume: 0.03 });
       break;
-    case "chime": // little success arpeggio (Konami code)
+    case "chime":
       [523.25, 659.25, 783.99, 1046.5].forEach((f, i) =>
         tone(ac, { type: "triangle", from: f, start: i * 0.08, duration: 0.35, volume: 0.06 })
       );
       break;
-    case "boing": // Adeng jumping out
+    case "boing":
       tone(ac, { type: "sine", from: 180, to: 620, duration: 0.18, volume: 0.08 });
       tone(ac, { type: "sine", from: 620, to: 420, start: 0.16, duration: 0.14, volume: 0.05 });
       break;
   }
 }
 
-/** React hook for the mute toggle. */
 export function useSoundEnabled() {
   const [enabled, setEnabled] = useState(true);
   useEffect(() => {
@@ -94,7 +92,6 @@ export function useSoundEnabled() {
   return [enabled, (on: boolean) => setMuted(!on)] as const;
 }
 
-/** Site-wide click sounds: primary buttons "pop", everything else clickable "ticks". */
 export function useClickSounds() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {

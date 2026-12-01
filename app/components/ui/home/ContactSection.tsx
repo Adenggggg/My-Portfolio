@@ -102,7 +102,6 @@ export function ContactSection() {
         className="spotlight relative overflow-hidden rounded-3xl"
         style={{ border: "1px solid var(--border-col)", background: "var(--bg-card)", boxShadow: "var(--shadow-card)" }}
       >
-        {/* Corner glow */}
         <div
           aria-hidden
           className="drift pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full blur-3xl"
@@ -110,7 +109,6 @@ export function ContactSection() {
         />
 
         <div className="relative grid md:grid-cols-[320px_1fr]">
-          {/* Info panel */}
           <aside
             className="flex flex-col gap-8 border-b p-6 md:border-b-0 md:border-r md:p-8"
             style={{ borderColor: "var(--border-col)", background: "color-mix(in srgb, var(--bg-card2) 55%, transparent)" }}
@@ -209,7 +207,6 @@ export function ContactSection() {
             </div>
           </aside>
 
-          {/* Form */}
           <div className="p-6 md:p-8 md:pl-10">
             <ContactForm />
           </div>

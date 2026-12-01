@@ -14,7 +14,6 @@ const videos = [
 
 type Video = typeof videos[0];
 
-// ─── Modal ────────────────────────────────────────────────────
 function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -74,7 +73,6 @@ function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
   );
 }
 
-// ─── Card ─────────────────────────────────────────────────────
 function VideoCard({ video, featured = false, onOpen }: { video: Video; featured?: boolean; onOpen: (v: Video) => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -96,7 +94,6 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
       <div
         className={
           featured
-            // mobile keeps the same plain aspect-video box as regular cards; widens only at md+
             ? "lift relative overflow-hidden rounded-xl aspect-video md:aspect-16/7"
             : "lift relative overflow-hidden rounded-xl aspect-video"
         }
@@ -118,13 +115,11 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
           }}
         />
 
-        {/* Gradient overlay */}
         <div
           className="pointer-events-none absolute inset-0 transition-all duration-400"
           style={{ background: playing ? "linear-gradient(to top, rgba(0,0,0,.65) 0%, transparent 60%)" : "linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.15) 100%)" }}
         />
 
-        {/* Tag */}
         {video.tag && (
           <div
             className="absolute left-3.5 top-3.5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur-md"
@@ -134,7 +129,6 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
           </div>
         )}
 
-        {/* Mute toggle */}
         <div className={`absolute bottom-3.5 right-3.5 transition-opacity duration-300 ${playing ? "opacity-100" : "opacity-0"}`}>
           <button
             onClick={toggleMute}
@@ -155,7 +149,6 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
           </button>
         </div>
 
-        {/* Play button */}
         <div className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-300 ${playing ? "opacity-0" : "opacity-100"}`}>
           <div
             className="flex h-12 w-12 items-center justify-center rounded-full backdrop-blur-md transition-transform duration-300 group-hover:scale-110"
@@ -167,7 +160,6 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
           </div>
         </div>
 
-        {/* Featured overlay text — desktop only; mobile uses the below-card text like every other card */}
         {featured && (
           <div className="hidden md:block absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:right-auto">
             <p className="text-lg md:text-[22px] font-semibold text-white">{video.title}</p>
@@ -180,7 +172,6 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
         )}
       </div>
 
-      {/* Below card info — shown for regular cards always, and for the featured card only on mobile */}
       <div className={featured ? "mt-3 pl-0.5 md:hidden" : "mt-3 pl-0.5"}>
         <p className="text-sm font-semibold transition-transform duration-300 group-hover:translate-x-0.5" style={{ color: "var(--text-1)" }}>{video.title}</p>
         {video.description && (
@@ -193,7 +184,6 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
   );
 }
 
-// ─── Page ─────────────────────────────────────────────────────
 export default function Videos() {
   const [featured, ...rest] = videos;
   const [modalVideo, setModalVideo] = useState<Video | null>(null);
@@ -218,7 +208,6 @@ export default function Videos() {
         className="relative min-h-screen overflow-hidden transition-colors duration-300"
         style={{ background: "var(--bg-base)", color: "var(--text-1)" }}
       >
-        {/* Grid */}
         <div
           aria-hidden
           className="fixed inset-0 pointer-events-none z-0"
@@ -227,7 +216,6 @@ export default function Videos() {
             backgroundSize: "52px 52px",
           }}
         />
-        {/* Glow */}
         <div
           aria-hidden
           className="drift fixed left-0 top-0 pointer-events-none z-0"
@@ -236,7 +224,6 @@ export default function Videos() {
 
         <div className="relative z-10 mx-auto max-w-5xl px-4 pb-24 pt-36 md:px-8">
 
-          {/* Header */}
           <div className="fade-up delay-1 mb-14">
             <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em]" style={{ color: "var(--text-3)" }}>
               Portfolio — Films &amp; Edits
@@ -252,12 +239,10 @@ export default function Videos() {
             </div>
           </div>
 
-          {/* Featured */}
           <div className="fade-up delay-2 mb-10">
             <VideoCard video={featured} featured onOpen={setModalVideo} />
           </div>
 
-          {/* Grid */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((video, i) => (
               <div key={video.title} className={`fade-up delay-${i + 3}`}>
