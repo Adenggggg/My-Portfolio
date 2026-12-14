@@ -5,7 +5,6 @@ export type Project = {
   github: string;
   tags: string[];
   category: string;
-  featured?: boolean;
   previewImage?: string;
   caseStudy?: string;
 };
@@ -25,6 +24,7 @@ export const PROJECTS: Project[] = [
     description:
       "A dating request app — lets users send, accept, or decline romantic interest requests in a clean, simple flow.",
     link: "https://smiski-psi.vercel.app/",
+    previewImage: "/previews/smiski.webp",
     github: "https://github.com/Adenggggg/Smiski",
     tags: ["TypeScript", "React", "Remix"],
     category: "Dating App",
@@ -34,6 +34,7 @@ export const PROJECTS: Project[] = [
     description:
       "A group savings monitoring app for tracking shared savings goals with friends, family, or a team.",
     link: "https://saving-tracker-gules.vercel.app/",
+    previewImage: "/previews/saving-tracker.webp",
     github: "https://github.com/Adenggggg/Saving-Tracker",
     tags: ["TypeScript", "React", "Remix"],
     category: "Web App",
@@ -43,6 +44,7 @@ export const PROJECTS: Project[] = [
     description:
       "A cozy, mobile-first interactive world to explore: step into a tiny house, drag the moon over a midnight beach, play small games, and snap a photobooth strip, all with soft sound and quiet secrets to find",
     link: "https://unknown-universe.vercel.app/",
+    previewImage: "/previews/unknown.webp",
     github: "https://github.com/Adenggggg/Unknown",
     tags: ["TypeScript", "React", "Remix"],
     category: "Web App",
@@ -59,3 +61,7 @@ export const PROJECTS: Project[] = [
     caseStudy: "/projects/timon",
   },
 ];
+
+const HOME_PROJECTS = ["Timon", "Smiski", "Saving Tracker", "UNKNOWN"];
+
+export const FEATURED_PROJECTS = HOME_PROJECTS.flatMap((title) => PROJECTS.filter((p) => p.title === title));

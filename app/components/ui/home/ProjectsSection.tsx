@@ -1,52 +1,22 @@
 import { SectionHeading } from "~/components/ui/SectionHeading";
-import { RepoCard } from "~/components/ui/home/RepoCard";
-import { useRepos } from "~/hooks/useRepos";
-import { GITHUB_USERNAME } from "~/data/social-links";
+import { ProjectCard } from "~/components/ui/ProjectCard";
+import { FEATURED_PROJECTS } from "~/data/projects";
 import { useSmoothNav } from "~/lib/smooth-nav";
 
 export function ProjectsSection() {
-  const { repos, loading } = useRepos(GITHUB_USERNAME);
   const go = useSmoothNav();
 
   return (
     <section className="py-24">
-      <SectionHeading sub="03 — my work">Most Popular Projects.</SectionHeading>
+      <SectionHeading sub="03 — my work">Selected Projects.</SectionHeading>
 
-      {loading ? (
-        <div className="grid gap-4 md:grid-cols-2">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <div
-              key={i}
-              className="h-40 animate-pulse rounded-2xl"
-              style={{ border: "1px solid var(--border-col)", background: "var(--bg-card)" }}
-            />
-          ))}
-        </div>
-      ) : repos.length === 0 ? (
-        <p className="text-center text-sm" style={{ color: "var(--text-3)" }}>
-          No projects yet. Add some repos on GitHub!
-        </p>
-      ) : (
-        <div className="relative">
-          <div className="grid gap-4 md:grid-cols-2">
-            {repos.slice(0, 4).map((repo, i) => (
-              <div key={repo.id} data-reveal style={{ ["--d" as string]: `${(i % 2) * 100}ms` }}>
-                <RepoCard repo={repo} />
-              </div>
-            ))}
+      <div className="grid gap-4 md:grid-cols-2">
+        {FEATURED_PROJECTS.map((project, i) => (
+          <div key={project.title} data-reveal style={{ ["--d" as string]: `${(i % 2) * 100}ms` }}>
+            <ProjectCard project={project} />
           </div>
-
-          {repos.length > 4 && (
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
-              style={{
-                background: "linear-gradient(to bottom, transparent, var(--bg-base))",
-              }}
-            />
-          )}
-        </div>
-      )}
+        ))}
+      </div>
 
       <div className="mt-8 flex justify-center">
         <a href="/projects" onClick={go("/projects")} className="btn btn-secondary px-5 py-2.5 text-sm">
