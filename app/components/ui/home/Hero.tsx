@@ -2,11 +2,12 @@ import { GITHUB_USERNAME, SOCIAL_LINKS } from "~/data/social-links";
 import { useGitHubStats } from "~/hooks/useGitHubStats";
 import { useAnimatedCount } from "~/hooks/useAnimatedCount";
 import { useSmoothNav } from "~/lib/smooth-nav";
+import { Logo } from "~/components/ui/Logo";
 import { useEffect, useState } from "react";
 
 const POKE_LINES: Record<number, string> = {
   3: "Hey, that tickles 😆",
-  5: "I'm a picture, not a button.",
+  5: "I'm a logo, not a button.",
   7: "Okay okay, you got me. Hire me? 👉👈",
   10: "Fine. Secret: type “hire” anywhere 😉",
   15: "…you really have nothing to do, huh?",
@@ -92,7 +93,7 @@ export function Hero() {
 
       <div className="relative flex flex-col items-center">
         <div
-          className="enter enter-1 relative z-10 h-24 w-24 cursor-pointer select-none md:h-28 md:w-28"
+          className="enter enter-1 relative z-10 h-28 w-28 cursor-pointer select-none md:h-32 md:w-32"
           onClick={poke}
           title="Don't poke me"
         >
@@ -117,12 +118,12 @@ export function Hero() {
           <div aria-hidden className="avatar-ring absolute inset-0 rounded-[26px]" />
           <div
             key={pokes}
-            className={`absolute inset-0.75 flex items-center justify-center overflow-hidden rounded-[22px] text-2xl font-bold ${
+            className={`absolute inset-0.75 flex items-center justify-center overflow-hidden rounded-[22px] ${
               pokes === 0 ? "" : roll ? "egg-roll" : "egg-poke"
             }`}
-            style={{ border: "1px solid var(--border-col)", background: "var(--bg-card2)", color: "var(--text-2)" }}
+            style={{ border: "1px solid var(--border-col)", background: "var(--bg-card2)", color: "var(--text-1)" }}
           >
-            AF
+            <Logo className="h-[60%] w-[60%]" />
           </div>
           <div
             className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2"
