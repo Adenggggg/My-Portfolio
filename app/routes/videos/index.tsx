@@ -15,6 +15,8 @@ const videos = [
 
 type Video = typeof videos[0];
 
+const posterFor = (video: Video) => video.url.replace("/videos/", "/videos/posters/").replace(/\.mp4$/, ".webp");
+
 function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -43,7 +45,7 @@ function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
         style={{ border: "1px solid var(--border-col)", background: "var(--bg-card)", animation: "slideUp 0.28s cubic-bezier(0.22,1,0.36,1) both" }}
       >
         <div className="relative aspect-video bg-black">
-          <video ref={videoRef} src={video.url} controls loop playsInline className="h-full w-full object-contain" />
+          <video ref={videoRef} src={video.url} poster={posterFor(video)} controls loop playsInline className="h-full w-full object-contain" />
         </div>
         <div className="flex items-start justify-between gap-4 px-6 py-5">
           <div>
@@ -79,7 +81,7 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
 
-  const onEnter = () => { videoRef.current?.play(); setPlaying(true); };
+  const onEnter = () => { videoRef.current?.play().catch(() => {}); setPlaying(true); };
   const onLeave = () => {
     videoRef.current?.pause();
     if (videoRef.current) videoRef.current.currentTime = 0;
@@ -105,10 +107,11 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
         <video
           ref={videoRef}
           src={video.url}
+          poster={posterFor(video)}
           muted={muted}
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           className="h-full w-full object-cover transition-all duration-500"
           style={{
             filter: playing ? "brightness(0.75)" : "brightness(0.45)",
