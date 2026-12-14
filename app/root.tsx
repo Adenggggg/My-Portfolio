@@ -3,7 +3,7 @@ import type { LinksFunction } from "react-router";
 import "./app.css";
 
 export const links: LinksFunction = () => [
-  { rel: "icon", href: "/favicon.ico?v=af", sizes: "any" },
+  { rel: "icon", href: "/favicon.ico?v=2", sizes: "any" },
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
