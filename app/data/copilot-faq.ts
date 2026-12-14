@@ -17,7 +17,7 @@ const projectFaqs: Faq[] = PROJECTS.map((p) => ({
   keywords: [p.title.toLowerCase(), ...p.title.toLowerCase().split(/\s+/).filter((w) => w.length > 3)],
   answer:
     `**${p.title}** — ${p.category}\n${p.description}\n\n` +
-    `Built with ${p.tags.join(", ")}.\n- [Live site](${p.link})\n- [Source code](${p.github})`,
+    `Built with ${p.tags.join(", ")}.\n${p.caseStudy ? `- [Read the case study](${p.caseStudy})\n` : ""}- [Live site](${p.link})\n- [Source code](${p.github})`,
 }));
 
 export const FAQS: Faq[] = [

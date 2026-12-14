@@ -7,6 +7,7 @@ export type Project = {
   category: string;
   featured?: boolean;
   previewImage?: string;
+  caseStudy?: string;
 };
 
 export const PROJECTS: Project[] = [
@@ -55,5 +56,6 @@ export const PROJECTS: Project[] = [
     tags: ["TypeScript", "React", "Supabase"],
     category: "Productivity",
     previewImage: "/previews/timon.webp",
+    caseStudy: "/projects/timon",
   },
 ];

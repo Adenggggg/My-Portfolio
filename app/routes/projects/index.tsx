@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { seo } from "~/lib/seo";
 
 import { PROJECTS, type Project } from "~/data/projects";
@@ -131,14 +132,22 @@ function LiveBadge() {
 }
 
 function ProjectCard({ project }: { project: Project }) {
+  const navigate = useNavigate();
+  const open = () => {
+    if (project.caseStudy) navigate(project.caseStudy);
+    else window.open(project.link, "_blank", "noreferrer");
+  };
+
   return (
     <div
       role="link"
       tabIndex={0}
-      onClick={() => window.open(project.link, "_blank", "noreferrer")}
+      onClick={open}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return;
         if (e.key === "Enter" || e.key === " ") {
-          window.open(project.link, "_blank", "noreferrer");
+          e.preventDefault();
+          open();
         }
       }}
       className={`spotlight lift group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl ${
@@ -188,6 +197,16 @@ function ProjectCard({ project }: { project: Project }) {
           {project.tags.map((tag) => (
             <TagPill key={tag} name={tag} />
           ))}
+          {project.caseStudy && (
+            <Link
+              to={project.caseStudy}
+              onClick={(e) => e.stopPropagation()}
+              className="text-xs font-medium underline underline-offset-4"
+              style={{ color: "var(--text-1)" }}
+            >
+              Read case study
+            </Link>
+          )}
           {project.github && (
             <a
               href={project.github}
