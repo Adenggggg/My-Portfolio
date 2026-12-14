@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
+import { MAX_EMAIL, MAX_MESSAGE, MAX_NAME, isValidEmail } from "~/lib/contact";
 
 type FormState = "idle" | "sending" | "success" | "error";
 
 type Toast = { type: "success" | "error"; message: string } | null;
 
 const TOPICS = ["Web App", "UI/UX Design", "Video Edit", "Artwork", "Just saying hi"];
-const MAX_MESSAGE = 1000;
-const EMPTY = { name: "", email: "", message: "" };
+const EMPTY = { name: "", email: "", message: "", contact_ref: "" };
 
 export const CONTACT_PREFILL_EVENT = "contact-prefill";
 
@@ -34,7 +34,7 @@ export function ContactForm() {
     return () => window.removeEventListener(CONTACT_PREFILL_EVENT, onPrefill);
   }, []);
 
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
+  const emailValid = isValidEmail(form.email.trim());
   const errors = {
     name: !form.name.trim(),
     email: !emailValid,
@@ -57,10 +57,7 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...form,
-          message: topic ? `[${topic}]\n\n${form.message}` : form.message,
-        }),
+        body: JSON.stringify({ ...form, topic }),
       });
       if (res.ok) {
         setStatus("success");
@@ -68,8 +65,9 @@ export function ContactForm() {
         setTopic(null);
         setTouched(false);
       } else {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
         setStatus("error");
-        setToast({ type: "error", message: "Something went wrong. Please try again." });
+        setToast({ type: "error", message: data?.error ?? "Something went wrong. Please try again." });
       }
     } catch {
       setStatus("error");
@@ -121,6 +119,19 @@ export function ContactForm() {
 
   return (
     <form onSubmit={submit} noValidate className="relative space-y-5">
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="contact-ref">Leave this empty</label>
+        <input
+          id="contact-ref"
+          name="contact_ref"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.contact_ref}
+          onChange={(e) => setForm((f) => ({ ...f, contact_ref: e.target.value }))}
+        />
+      </div>
+
       <div>
         <p className={labelClass} style={{ color: "var(--text-3)" }}>
           What&apos;s it about?
@@ -159,6 +170,7 @@ export function ContactForm() {
             id="contact-name"
             type="text"
             autoComplete="name"
+            maxLength={MAX_NAME}
             placeholder="Your name"
             value={form.name}
             aria-invalid={touched && errors.name}
@@ -182,6 +194,7 @@ export function ContactForm() {
             id="contact-email"
             type="email"
             autoComplete="email"
+            maxLength={MAX_EMAIL}
             placeholder="you@example.com"
             value={form.email}
             aria-invalid={touched && errors.email}

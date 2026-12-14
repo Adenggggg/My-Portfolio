@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { seo } from "~/lib/seo";
 
 import { PROJECTS, type Project } from "~/data/projects";
 
@@ -207,6 +208,14 @@ function ProjectCard({ project }: { project: Project }) {
     </div>
   );
 }
+
+export const meta = () =>
+  seo({
+    title: "Projects — Adriane Frane",
+    description:
+      "Web apps designed and built by Adriane Frane with React, TypeScript and more, with live sites and source code.",
+    path: "/projects",
+  });
 
 export default function Projects() {
   return (

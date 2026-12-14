@@ -1,5 +1,44 @@
 import type { ActionFunctionArgs } from "react-router";
 import nodemailer from "nodemailer";
+import { MAX_EMAIL, MAX_MESSAGE, MAX_NAME, isValidEmail } from "~/lib/contact";
+import { SITE_URL } from "~/lib/seo";
+
+const MAX_BODY_BYTES = 20_000;
+const MAX_TOPIC = 50;
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_IP = 5;
+const MAX_TOTAL = 30;
+
+// In-memory, so each server instance keeps its own count.
+let recent: { ip: string | null; at: number }[] = [];
+
+function isRateLimited(ip: string | null) {
+  const now = Date.now();
+  recent = recent.filter((r) => now - r.at < WINDOW_MS);
+  if (recent.length >= MAX_TOTAL) return true;
+  if (ip && recent.filter((r) => r.ip === ip).length >= MAX_PER_IP) return true;
+  recent.push({ ip, at: now });
+  return false;
+}
+
+function clientIp(request: Request) {
+  return (
+    request.headers.get("x-real-ip") ??
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
+    null
+  );
+}
+
+function json(data: unknown, status: number) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+function text(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
 
 export async function action({ request }: ActionFunctionArgs) {
   if (request.method !== "POST") {
@@ -7,14 +46,36 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 
   try {
-    const { name, email, message } = await request.json();
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return json({ error: "That message is too long." }, 413);
 
-    if (!name || !email || !message) {
-      return new Response(JSON.stringify({ error: "Missing fields" }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
-      });
+    let body: Record<string, unknown> | null;
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      return json({ error: "Invalid request." }, 400);
     }
+
+    // Hidden field people never see. Report success so bots don't retry.
+    if (text(body?.contact_ref)) return json({ ok: true }, 200);
+
+    const name = text(body?.name).replace(/\s+/g, " ");
+    const email = text(body?.email);
+    const topic = text(body?.topic).replace(/\s+/g, " ").slice(0, MAX_TOPIC);
+    const content = text(body?.message);
+
+    if (!name || !email || !content) return json({ error: "Please fill out all fields." }, 400);
+    if (email.length > MAX_EMAIL || !isValidEmail(email)) {
+      return json({ error: "That email doesn't look quite right." }, 400);
+    }
+    if (name.length > MAX_NAME) return json({ error: "That name is too long." }, 400);
+    if (content.length > MAX_MESSAGE) return json({ error: "That message is too long." }, 400);
+
+    if (isRateLimited(clientIp(request))) {
+      return json({ error: "Too many messages. Please try again in a few minutes." }, 429);
+    }
+
+    const message = topic ? `[${topic}]\n\n${content}` : content;
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -58,23 +119,17 @@ export async function action({ request }: ActionFunctionArgs) {
 
           <div style="padding: 16px 28px; border-top: 1px solid #eaeaea;">
             <p style="margin: 0; font-size: 12px; color: #aaa;">
-              Sent via the contact form on <a href="https://adriane.dev" style="color: #999;">adriane.dev</a> — reply directly to this email to respond to ${escapeHtml(name)}.
+              Sent via the contact form on <a href="${SITE_URL}" style="color: #999;">${new URL(SITE_URL).host}</a> — reply directly to this email to respond to ${escapeHtml(name)}.
             </p>
           </div>
         </div>
       `,
     });
 
-    return new Response(JSON.stringify({ ok: true }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
+    return json({ ok: true }, 200);
   } catch (err) {
     console.error("Contact form error:", err);
-    return new Response(JSON.stringify({ error: "Failed to send" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    return json({ error: "Something went wrong. Please try again." }, 500);
   }
 }
 

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { seo } from "~/lib/seo";
 import type { DesignTab } from "~/lib/design";
 import { figmaDesigns } from "~/data/figma-designs";
 import { artDesigns } from "~/data/art-designs";
@@ -6,6 +7,14 @@ import { DesignTabToggle } from "~/components/ui/design/DesignTabToggle";
 import { DesignsEmptyState } from "~/components/ui/design/DesignsEmptyState";
 import { DesignCard } from "~/components/ui/design/DesignCard";
 import { FigmaCard } from "~/components/ui/design/FigmaCard";
+
+export const meta = () =>
+  seo({
+    title: "Designs — Adriane Frane",
+    description:
+      "Figma interface designs, portraits, digital art, posters and infographics by Adriane Frane.",
+    path: "/designs",
+  });
 
 export default function Designs() {
   const [activeTab, setActiveTab] = useState<DesignTab>("figma");

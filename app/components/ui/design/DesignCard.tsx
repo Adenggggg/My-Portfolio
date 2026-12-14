@@ -18,8 +18,10 @@ export function DesignCard({ design }: { design: Design }) {
       <img
         src={design.image}
         alt={design.title}
+        width={design.width}
+        height={design.height}
         loading="lazy"
-        className={`w-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-75 ${
+        className={`h-auto w-full object-cover transition-all duration-700 ease-out group-hover:scale-105 group-hover:brightness-75 ${
           revealed ? "scale-105 brightness-75" : ""
         }`}
       />

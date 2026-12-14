@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from "react";
+import { seo } from "~/lib/seo";
 
 const videos = [
   { title: "Bukid",          url: "/videos/Bukid.mp4",          description: "Cinematic drone highlight of scenic countryside views, showcasing lush fields and peaceful rural landscapes.", tag: "Cinematic"},
@@ -183,6 +184,14 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
     </div>
   );
 }
+
+export const meta = () =>
+  seo({
+    title: "Videos — Adriane Frane",
+    description:
+      "Commercial ads, travel highlights and cinematic video edits by Adriane Frane.",
+    path: "/videos",
+  });
 
 export default function Videos() {
   const [featured, ...rest] = videos;

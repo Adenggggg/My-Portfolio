@@ -54,6 +54,6 @@ export const PROJECTS: Project[] = [
     github: "https://github.com/Adenggggg/Timon",
     tags: ["TypeScript", "React", "Supabase"],
     category: "Productivity",
-    previewImage: "/previews/timon.png",
+    previewImage: "/previews/timon.webp",
   },
 ];
