@@ -35,6 +35,7 @@ export const PROJECTS: Project[] = [
       "A group savings monitoring app for tracking shared savings goals with friends, family, or a team.",
     link: "https://saving-tracker-gules.vercel.app/",
     previewImage: "/previews/saving-tracker.webp",
+    caseStudy: "/projects/saving-tracker",
     github: "https://github.com/Adenggggg/Saving-Tracker",
     tags: ["TypeScript", "React", "Remix"],
     category: "Web App",
