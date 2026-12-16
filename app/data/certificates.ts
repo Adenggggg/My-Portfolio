@@ -28,24 +28,38 @@ export type Certificate = PlannedCertificate | EarnedCertificate;
  */
 export const CERTIFICATES: Certificate[] = [
   {
-    title: "Google Data Analytics Professional Certificate",
-    issuer: "Google, on Coursera",
-    covers: "The basics of analysis: cleaning data, SQL, R and Tableau.",
-    url: "https://www.coursera.org/professional-certificates/google-data-analytics",
+    title: "Data Fundamentals",
+    issuer: "IBM SkillsBuild",
+    covers: "How data work fits together, plus cleaning, refining and visualizing data.",
+    url: "https://www.credly.com/org/ibm-skillsbuild/badge/data-fundamentals",
+    status: "planned",
+  },
+  {
+    title: "Intro to SQL",
+    issuer: "Kaggle Learn",
+    covers: "Asking questions of real datasets with SQL, using Google BigQuery.",
+    url: "https://www.kaggle.com/learn/intro-to-sql",
+    status: "planned",
+  },
+  {
+    title: "Python Certification",
+    issuer: "freeCodeCamp",
+    covers: "Python from the ground up, with five projects and a final exam.",
+    url: "https://www.freecodecamp.org/learn/python-v9/",
     status: "planned",
   },
   {
     title: "Power BI Data Analyst Associate",
-    issuer: "Microsoft (exam PL-300)",
+    issuer: "Microsoft Learn (exam PL-300)",
     covers: "Preparing and modeling data, then turning it into reports people can use.",
     url: "https://learn.microsoft.com/en-us/credentials/certifications/data-analyst-associate/",
     status: "planned",
   },
   {
-    title: "Fabric Data Engineer Associate",
-    issuer: "Microsoft (exam DP-700)",
-    covers: "Moving and transforming data with SQL and PySpark, and keeping pipelines running.",
-    url: "https://learn.microsoft.com/en-us/credentials/certifications/fabric-data-engineer-associate/",
+    title: "dbt Fundamentals",
+    issuer: "dbt Learn",
+    covers: "Turning raw data into clean, tested tables that other people can rely on.",
+    url: "https://learn.getdbt.com/courses/dbt-fundamentals",
     status: "planned",
   },
 ];

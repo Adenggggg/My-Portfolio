@@ -148,7 +148,7 @@ export default function Certificates() {
               Study plan
             </h2>
             <p className="mb-6 mt-2 text-sm" style={{ color: "var(--text-2)" }}>
-              Analysis first, then engineering.
+              The basics first, then SQL and Python, then reports and pipelines.
             </p>
             <ol style={{ borderBottom: "1px solid var(--border-col)" }}>
               {UPCOMING.map((c, i) => (
