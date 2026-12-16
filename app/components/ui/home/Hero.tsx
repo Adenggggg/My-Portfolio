@@ -1,5 +1,6 @@
-import { GITHUB_USERNAME, SOCIAL_LINKS } from "~/data/social-links";
-import { useGitHubStats } from "~/hooks/useGitHubStats";
+import { PROJECTS } from "~/data/projects";
+import { SOCIAL_LINKS } from "~/data/social-links";
+import { videos } from "~/data/videos";
 import { useAnimatedCount } from "~/hooks/useAnimatedCount";
 import { useSmoothNav } from "~/lib/smooth-nav";
 import { Logo } from "~/components/ui/Logo";
@@ -62,17 +63,17 @@ function useTypewriter(words: string[]) {
   return text;
 }
 
-function Stat({ label, value }: { label: string; value: number | null }) {
-  const count = useAnimatedCount(value ?? 0);
+function Stat({ label, value }: { label: string; value: number }) {
+  const count = useAnimatedCount(value);
   return (
-    <div className="flex flex-col items-center px-4 py-1">
+    <div className="flex flex-col items-center px-2 py-1 sm:px-7">
       <p
         className="text-2xl font-bold tabular-nums md:text-3xl"
         style={{ fontFamily: "'Playfair Display', Georgia, serif", color: "var(--text-1)" }}
       >
-        {value === null ? "—" : count}
+        {count}
       </p>
-      <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em]" style={{ color: "var(--text-3)" }}>
+      <p className="mt-1 font-mono text-[10px] uppercase tracking-wider sm:tracking-[0.18em]" style={{ color: "var(--text-3)" }}>
         {label}
       </p>
     </div>
@@ -80,7 +81,6 @@ function Stat({ label, value }: { label: string; value: number | null }) {
 }
 
 export function Hero() {
-  const stats = useGitHubStats(GITHUB_USERNAME);
   const { pokes, bubble, poke, roll } = usePokes();
   const role = useTypewriter(ROLES);
   const go = useSmoothNav();
@@ -196,17 +196,16 @@ export function Hero() {
         </div>
 
         <div
-          className="stat-divide enter enter-7 mt-12 grid grid-cols-2 gap-y-4 rounded-2xl px-2 py-4 backdrop-blur-md sm:grid-cols-4"
+          className="stat-divide enter enter-7 mt-12 grid grid-cols-3 rounded-2xl px-2 py-4 backdrop-blur-md"
           style={{
             border: "1px solid var(--border-col)",
             background: "color-mix(in srgb, var(--bg-card) 65%, transparent)",
             boxShadow: "var(--shadow-card)",
           }}
         >
-          <Stat label="Public Repos" value={stats?.repos ?? null} />
-          <Stat label="Followers" value={stats?.followers ?? null} />
-          <Stat label="Following" value={stats?.following ?? null} />
-          <Stat label="Years Active" value={yearsActive} />
+          <Stat label="Projects built" value={PROJECTS.length} />
+          <Stat label="Videos edited" value={videos.length} />
+          <Stat label="Years active" value={yearsActive} />
         </div>
       </div>
 
