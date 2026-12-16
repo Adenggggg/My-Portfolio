@@ -1,5 +1,6 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useRouteError } from "react-router";
 import type { LinksFunction } from "react-router";
+import { ErrorPage } from "~/components/ui/ErrorPage";
 import "./app.css";
 
 export const links: LinksFunction = () => [
@@ -10,7 +11,7 @@ export const links: LinksFunction = () => [
   { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" },
 ];
 
-export default function Root() {
+export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -34,10 +35,21 @@ export default function Root() {
         <Links />
       </head>
       <body suppressHydrationWarning>
-        <Outlet />
+        {children}
         <ScrollRestoration />
         <Scripts />
       </body>
     </html>
   );
+}
+
+export default function Root() {
+  return <Outlet />;
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
+  const detail = import.meta.env.DEV && error instanceof Error ? error.message : undefined;
+  return <ErrorPage notFound={notFound} detail={detail} />;
 }
