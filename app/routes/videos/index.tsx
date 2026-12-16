@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect, useLayoutEffect } from "react";
 import { seo } from "~/lib/seo";
 
 const videos = [
@@ -18,7 +18,16 @@ type Video = typeof videos[0];
 const posterFor = (video: Video) => video.url.replace("/videos/", "/videos/posters/").replace(/\.mp4$/, ".webp");
 
 function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  // A native modal dialog keeps Tab inside, closes on Escape, and returns focus to the card on close.
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog?.showModal();
+    videoRef.current?.focus();
+    return () => dialog?.close();
+  }, []);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -27,16 +36,13 @@ function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
     return () => { document.body.style.overflow = ""; };
   }, []);
 
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [onClose]);
-
   return (
-    <div
+    <dialog
+      ref={dialogRef}
+      onClose={onClose}
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-6"
+      aria-label={`${video.title} video`}
+      className="fixed inset-0 m-0 flex h-full max-h-none w-full max-w-none items-center justify-center p-6"
       style={{ background: "rgba(0,0,0,0.85)", backdropFilter: "blur(12px)", animation: "fadeIn 0.2s ease both" }}
     >
       <div
@@ -45,7 +51,7 @@ function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
         style={{ border: "1px solid var(--border-col)", background: "var(--bg-card)", animation: "slideUp 0.28s cubic-bezier(0.22,1,0.36,1) both" }}
       >
         <div className="relative aspect-video bg-black">
-          <video ref={videoRef} src={video.url} poster={posterFor(video)} controls loop playsInline className="h-full w-full object-contain" />
+          <video ref={videoRef} src={video.url} poster={posterFor(video)} aria-label={video.title} controls loop playsInline className="h-full w-full object-contain" />
         </div>
         <div className="flex items-start justify-between gap-4 px-6 py-5">
           <div>
@@ -62,7 +68,9 @@ function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
             )}
           </div>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close video"
             className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors"
             style={{ border: "1px solid var(--border-col)", background: "var(--bg-card2)", color: "var(--text-2)" }}
           >
@@ -72,7 +80,7 @@ function VideoModal({ video, onClose }: { video: Video; onClose: () => void }) {
           </button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -108,6 +116,8 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
           ref={videoRef}
           src={video.url}
           poster={posterFor(video)}
+          aria-hidden
+          tabIndex={-1}
           muted={muted}
           loop
           playsInline
@@ -127,15 +137,24 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
         {video.tag && (
           <div
             className="absolute left-3.5 top-3.5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur-md"
-            style={{ border: "1px solid rgba(255,255,255,0.1)", background: "rgba(255,255,255,0.07)", color: "rgba(255,255,255,0.5)" }}
+            style={{ border: "1px solid rgba(255,255,255,0.1)", background: "rgba(0,0,0,0.5)", color: "rgba(255,255,255,0.85)" }}
           >
             {video.tag}
           </div>
         )}
 
+        <button
+          type="button"
+          aria-label={`Play ${video.title}`}
+          className="absolute inset-0 cursor-pointer rounded-xl outline-offset-[-4px] focus-visible:outline-3 focus-visible:outline-white"
+        />
+
         <div className={`absolute bottom-3.5 right-3.5 transition-opacity duration-300 ${playing ? "opacity-100" : "opacity-0"}`}>
           <button
+            type="button"
             onClick={toggleMute}
+            aria-label={muted ? "Turn preview sound on" : "Turn preview sound off"}
+            tabIndex={playing ? 0 : -1}
             className="flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md"
             style={{ border: "1px solid rgba(255,255,255,0.15)", background: "rgba(0,0,0,0.5)", color: "white" }}
           >
@@ -165,10 +184,10 @@ function VideoCard({ video, featured = false, onOpen }: { video: Video; featured
         </div>
 
         {featured && (
-          <div className="hidden md:block absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:right-auto">
+          <div className="pointer-events-none hidden md:block absolute bottom-4 left-4 right-4 md:bottom-6 md:left-6 md:right-auto">
             <p className="text-lg md:text-[22px] font-semibold text-white">{video.title}</p>
             {video.description && (
-              <p className="mt-1.5 max-w-md text-xs md:text-sm leading-snug" style={{ color: "rgba(255,255,255,0.45)" }}>
+              <p className="mt-1.5 max-w-md text-xs md:text-sm leading-snug" style={{ color: "rgba(255,255,255,0.8)" }}>
                 {video.description}
               </p>
             )}
