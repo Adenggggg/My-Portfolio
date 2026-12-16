@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Projects", to: "/projects" },
   { label: "Videos",   to: "/videos"   },
   { label: "Designs",  to: "/designs"  },
+  { label: "Certificates", to: "/certificates" },
 ];
 
 function SunIcon() {
@@ -105,7 +106,7 @@ export default function Navbar() {
               <NavLink
                 to={link.to}
                 onClick={go(link.to)}
-                className="hover-text-1 relative px-4 py-2 text-sm transition-all duration-200 rounded-lg"
+                className="hover-text-1 relative inline-block whitespace-nowrap px-3 py-2 text-sm lg:px-4 transition-all duration-200 rounded-lg"
                 style={({ isActive }) => ({
                   color: isActive ? "var(--text-1)" : "var(--text-3)",
                 })}
