@@ -13,7 +13,7 @@ export const meta = () =>
 
 const FACTS = [
   { label: "Type", value: "App for a private group" },
-  { label: "Role", value: "Design and development" },
+  { label: "Role", value: "Solo design and development" },
   { label: "When", value: "Jul to Oct 2026" },
   { label: "Built with", value: "React Router, TypeScript, PostgreSQL" },
 ];
@@ -152,6 +152,7 @@ export default function SavingTrackerCaseStudy() {
             What I took from it: the total was the easy part. Most of the work was in the messy bits, like late payments,
             early payments and wrong taps. That&apos;s what makes it usable by real people.
           </p>
+          <p>The party hasn&apos;t happened yet. The group is still saving, ₱100 at a time.</p>
         </Section>
 
         <CaseStudyFooter github="https://github.com/Adenggggg/Saving-Tracker" />
