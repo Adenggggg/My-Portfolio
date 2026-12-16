@@ -135,10 +135,10 @@ html[data-theme="light"] { color-scheme: light; }
   --bg-card3:   #141d2b;
   --border-col:     rgba(255, 255, 255, 0.07);
   --border-hov: rgba(255, 255, 255, 0.20);
-  --text-1:     rgba(255, 255, 255, 0.85);
-  --text-2:     rgba(255, 255, 255, 0.45);
-  --text-3:     rgba(255, 255, 255, 0.25);
-  --text-4:     rgba(255, 255, 255, 0.12);
+  --text-1:     rgba(255, 255, 255, 0.92);
+  --text-2:     rgba(255, 255, 255, 0.70);
+  --text-3:     rgba(255, 255, 255, 0.56);
+  --text-4:     rgba(255, 255, 255, 0.50);
   --grid:       rgba(99, 179, 237, 0.035);
   --glow-a:     rgba(56, 100, 200, 0.07);
   --glow-b:     rgba(100, 60, 200, 0.05);
@@ -156,7 +156,7 @@ html[data-theme="light"] { color-scheme: light; }
   --text-1:     #0b1020;
   --text-2:     #2b3553;
   --text-3:     #4b5675;
-  --text-4:     #78829c;
+  --text-4:     #5c6682;
   --grid:       rgba(79, 70, 229, 0.07);
   --glow-a:     rgba(99, 102, 241, 0.24);
   --glow-b:     rgba(16, 185, 129, 0.18);
