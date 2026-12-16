@@ -5,18 +5,6 @@ import { FigmaIcon } from "~/components/ui/design/icons";
 
 const FIGMA_CANVAS = { dark: "#2c2c2c", light: "#f5f5f5" } as const;
 
-function LiveBadge() {
-  return (
-    <div
-      className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5 rounded-full px-2 py-1 backdrop-blur-sm"
-      style={{ background: "rgba(0,0,0,0.45)" }}
-    >
-      <span className="h-1.5 w-1.5 rounded-full" style={{ background: "#4ade80", boxShadow: "0 0 6px #4ade80" }} />
-      <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-white/80">Live</span>
-    </div>
-  );
-}
-
 function FigmaViewer({ design, onClose }: { design: FigmaDesign; onClose: () => void }) {
   const { theme } = useTheme();
 
@@ -36,7 +24,7 @@ function FigmaViewer({ design, onClose }: { design: FigmaDesign; onClose: () => 
       role="dialog"
       aria-label={design.title}
       className="fixed inset-0 z-[60] flex items-center justify-center p-3 md:p-6 animate-in fade-in duration-200"
-      style={{ background: "rgba(0,0,0,0.8)", backdropFilter: "blur(12px)" }}
+      style={{ background: "rgba(0,0,0,0.88)" }}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -74,12 +62,17 @@ function FigmaViewer({ design, onClose }: { design: FigmaDesign; onClose: () => 
             </svg>
           </button>
         </div>
-        <iframe
-          src={figmaEmbedUrl(design.url, theme, { interactive: true })}
-          title={`${design.title} — Figma`}
-          allowFullScreen
-          className="h-full w-full flex-1 border-0"
-        />
+        <div className="relative flex-1" style={{ background: FIGMA_CANVAS[theme] }}>
+          <p className="absolute inset-0 flex items-center justify-center text-sm" style={{ color: "var(--text-2)" }}>
+            Loading design from Figma…
+          </p>
+          <iframe
+            src={figmaEmbedUrl(design.url, theme)}
+            title={`${design.title} — Figma`}
+            allowFullScreen
+            className="absolute inset-0 h-full w-full border-0"
+          />
+        </div>
       </div>
     </div>
   );
@@ -87,7 +80,6 @@ function FigmaViewer({ design, onClose }: { design: FigmaDesign; onClose: () => 
 
 export function FigmaCard({ design }: { design: FigmaDesign }) {
   const { theme } = useTheme();
-  const [ready, setReady] = useState(false);
   const [viewing, setViewing] = useState(false);
 
   return (
@@ -101,25 +93,12 @@ export function FigmaCard({ design }: { design: FigmaDesign }) {
         style={{ border: "1px solid var(--border-col)", background: "var(--bg-card)" }}
       >
         <div className="relative aspect-16/10 w-full overflow-hidden" style={{ background: FIGMA_CANVAS[theme] }}>
-          <iframe
-            key={theme}
-            src={figmaEmbedUrl(design.url, theme)}
-            title={`${design.title} preview`}
+          <img
+            src={design.poster}
+            alt={`${design.title} design preview`}
             loading="lazy"
-            tabIndex={-1}
-            onLoad={() => setTimeout(() => setReady(true), 3500)}
-            className="pointer-events-none absolute inset-0 h-full w-full border-0"
+            className={`h-full w-full ${design.posterFill ? "object-cover" : "object-contain p-4"}`}
           />
-          <div
-            className={`pointer-events-none absolute inset-0 transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`}
-            style={{ background: FIGMA_CANVAS[theme] }}
-          >
-            {design.poster ? (
-              <img src={design.poster} alt="" className="h-full w-full object-contain p-4" />
-            ) : (
-              <div className="h-full w-full animate-pulse" style={{ background: "var(--bg-card2)" }} />
-            )}
-          </div>
 
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-300 group-hover:bg-black/35">
             <span className="flex translate-y-2 items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-black opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
@@ -134,7 +113,6 @@ export function FigmaCard({ design }: { design: FigmaDesign }) {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-14"
             style={{ background: "linear-gradient(to top, var(--bg-card), transparent)" }}
           />
-          <LiveBadge />
         </div>
 
         <div className="relative flex flex-1 flex-col justify-between gap-4 p-5">

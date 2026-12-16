@@ -3,7 +3,9 @@ export type FigmaDesign = {
   url: string;
   description?: string;
   category?: string;
-  poster?: string;
+  poster: string;
+  /** Fill the card instead of showing the whole image with padding. */
+  posterFill?: boolean;
 };
 
 export const figmaDesigns: FigmaDesign[] = [
@@ -19,18 +21,15 @@ export const figmaDesigns: FigmaDesign[] = [
     url: "https://www.figma.com/design/vgHiqUW6kHoCsEjMrXDjsT/Smiski?node-id=1-18052",
     description: "UI design for Smiski — a dating request app for sending, accepting, or declining romantic interest requests.",
     category: "Web App",
+    poster: "/previews/smiski.webp",
+    posterFill: true,
   },
 ];
 
-export function figmaEmbedUrl(url: string, theme: "dark" | "light", { interactive = false } = {}) {
+export function figmaEmbedUrl(url: string, theme: "dark" | "light") {
   const u = new URL(url);
   const params = new URLSearchParams({ "embed-host": "share", theme });
   const node = u.searchParams.get("node-id");
   if (node) params.set("node-id", node);
-  if (!interactive) {
-    params.set("footer", "false");
-    params.set("page-selector", "false");
-    params.set("viewport-controls", "false");
-  }
   return `https://embed.figma.com${u.pathname}?${params}`;
 }
