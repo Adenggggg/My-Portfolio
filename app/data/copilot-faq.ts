@@ -1,3 +1,4 @@
+import { EARNED, UPCOMING } from "~/data/certificates";
 import { PROJECTS } from "~/data/projects";
 import { TECH_STACK } from "~/data/tech-stack";
 
@@ -86,6 +87,17 @@ export const FAQS: Faq[] = [
     keywords: ["design", "art", "figma", "draw", "illustrat", "portrait", "poster", "infographic", "sketch", "graphic", "for design", "photoshop", "illustrator"],
     answer:
       "Adriane designs interfaces in Figma — you can explore the live design files on the Designs page — and also draws graphite portraits, digital art, posters and infographics.\n\nSee them on the [Designs page](/designs).",
+  },
+  {
+    id: "certificates",
+    keywords: ["certificate", "certification", "certified", "certs", "credential", "data engineer", "data analyst", "data engineering", "data analytics", "studying", "learning"],
+    answer:
+      "Adriane is working toward **data engineering and analytics**.\n\n" +
+      (EARNED.length > 0 ? `Earned so far:\n${EARNED.map((c) => `- **${c.title}**`).join("\n")}\n\n` : "") +
+      (UPCOMING.length > 0
+        ? `On the study plan:\n${UPCOMING.map((c) => `- **${c.title}**${c.status === "studying" ? " (studying now)" : ""}`).join("\n")}\n\n`
+        : "") +
+      "Follow along on the [Certificates page](/certificates).",
   },
   {
     id: "contact",
@@ -181,6 +193,12 @@ const PAGE_QUESTIONS: Record<string, string[]> = {
     "Can I see Adriane's art?",
     "What design tools does Adriane use?",
     "What services does Adriane offer?",
+    "How can I contact Adriane?",
+  ],
+  "/certificates": [
+    "What certificates is Adriane working on?",
+    "What's Adriane's tech stack?",
+    "What projects has Adriane built?",
     "How can I contact Adriane?",
   ],
 };

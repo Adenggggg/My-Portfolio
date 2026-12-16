@@ -7,6 +7,7 @@ const footerLinks = [
   { label: "Projects", to: "/projects" },
   { label: "Videos",   to: "/videos"   },
   { label: "Designs",  to: "/designs"  },
+  { label: "Certificates", to: "/certificates" },
 ];
 
 const contactLinks = [
