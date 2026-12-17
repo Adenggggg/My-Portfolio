@@ -58,7 +58,7 @@ export const FAQS: Faq[] = [
     answer:
       "Most of Adriane's projects are built with **React + TypeScript**, backed by Node and SQL databases.\n\n" +
       `Full toolbox: ${techNames.join(", ")}.` +
-      (LEARNING_STACK.length > 0 ? `\n\nLearning next: ${LEARNING_STACK.map((t) => t.name).join(", ")}.` : ""),
+      (LEARNING_STACK.length > 0 ? `\n\nLearning: ${LEARNING_STACK.map((t) => t.name).join(", ")}.` : ""),
   },
   {
     id: "creative-tools",

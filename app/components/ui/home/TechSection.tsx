@@ -14,7 +14,7 @@ export function TechSection() {
         <div data-reveal className="mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
             <h3 className="text-lg font-semibold" style={{ color: "var(--text-1)" }}>
-              Learning next
+              Learning
             </h3>
             <Link
               to="/certificates"
