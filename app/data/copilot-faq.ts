@@ -1,6 +1,6 @@
 import { EARNED, UPCOMING } from "~/data/certificates";
 import { PROJECTS } from "~/data/projects";
-import { TECH_STACK } from "~/data/tech-stack";
+import { LEARNING_STACK, TECH_STACK } from "~/data/tech-stack";
 
 export type Faq = {
   id: string;
@@ -57,7 +57,8 @@ export const FAQS: Faq[] = [
     keywords: ["stack", "tech", "skills", "technolog", "languages", "tools", "framework", "strongest"],
     answer:
       "Most of Adriane's projects are built with **React + TypeScript**, backed by Node and SQL databases.\n\n" +
-      `Full toolbox: ${techNames.join(", ")}.`,
+      `Full toolbox: ${techNames.join(", ")}.` +
+      (LEARNING_STACK.length > 0 ? `\n\nLearning next: ${LEARNING_STACK.map((t) => t.name).join(", ")}.` : ""),
   },
   {
     id: "creative-tools",
