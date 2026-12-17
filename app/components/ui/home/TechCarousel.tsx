@@ -15,7 +15,7 @@ export function TechCarousel() {
           <div className={`${row.dir} flex w-max gap-3 py-1`}>
             {[...row.items, ...row.items].map((t, i) => (
               <div key={`${t.name}-${i}`} aria-hidden={i >= row.items.length || undefined}>
-                <TechPill name={t.name} icon={t.icon} />
+                <TechPill name={t.name} icon={t.icon} learning={t.learning} />
               </div>
             ))}
           </div>

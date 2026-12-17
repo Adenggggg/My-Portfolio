@@ -1,4 +1,6 @@
-export function TechPill({ name, icon }: { name: string; icon: React.ReactNode }) {
+import type { TechItem } from "~/data/tech-stack";
+
+export function TechPill({ name, icon, learning }: TechItem) {
   return (
     <div
       className="spotlight lift group flex shrink-0 items-center gap-3 rounded-xl py-3 pl-3 pr-5"
@@ -16,6 +18,14 @@ export function TechPill({ name, icon }: { name: string; icon: React.ReactNode }
       <span className="text-sm font-semibold" style={{ color: "var(--text-1)" }}>
         {name}
       </span>
+      {learning && (
+        <span
+          className="-ml-1 rounded-md px-2 py-0.5 text-xs"
+          style={{ border: "1px solid var(--border-hov)", color: "var(--text-2)" }}
+        >
+          learning
+        </span>
+      )}
     </div>
   );
 }
