@@ -1,6 +1,6 @@
 import { EARNED, UPCOMING } from "~/data/certificates";
 import { PROJECTS } from "~/data/projects";
-import { LEARNING_STACK, TECH_STACK } from "~/data/tech-stack";
+import { TECH_STACK } from "~/data/tech-stack";
 
 export type Faq = {
   id: string;
@@ -11,7 +11,8 @@ export type Faq = {
 
 const EMAIL = "franeadriane10@gmail.com";
 const yearsActive = Math.max(0, new Date().getFullYear() - 2021);
-const techNames = TECH_STACK.map((t) => t.name);
+const techNames = TECH_STACK.filter((t) => !t.learning).map((t) => t.name);
+const learningNames = TECH_STACK.filter((t) => t.learning).map((t) => t.name);
 
 const projectFaqs: Faq[] = PROJECTS.map((p) => ({
   id: `project-${p.title.toLowerCase().replace(/\s+/g, "-")}`,
@@ -58,7 +59,7 @@ export const FAQS: Faq[] = [
     answer:
       "Most of Adriane's projects are built with **React + TypeScript**, backed by Node and SQL databases.\n\n" +
       `Full toolbox: ${techNames.join(", ")}.` +
-      (LEARNING_STACK.length > 0 ? `\n\nLearning next: ${LEARNING_STACK.map((t) => t.name).join(", ")}.` : ""),
+      (learningNames.length > 0 ? `\n\nLearning: ${learningNames.join(", ")}.` : ""),
   },
   {
     id: "creative-tools",
