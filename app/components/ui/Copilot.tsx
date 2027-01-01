@@ -7,6 +7,8 @@ import {
   type Faq,
 } from "~/data/copilot-faq";
 import { useLocation } from "react-router";
+import { AdengSprite } from "~/components/ui/adeng/AdengSprite";
+import { useHoliday } from "~/lib/holiday-context";
 import { useSmoothNav } from "~/lib/smooth-nav";
 import { playSound } from "~/lib/sound";
 
@@ -82,7 +84,11 @@ export function Copilot() {
   const [popLine, setPopLine] = useState(POP_LINES[0]);
   const pops = useRef(0);
   const { pathname } = useLocation();
-  const questions = questionsFor(pathname);
+  const holiday = useHoliday();
+  // On and around holidays Adeng dresses up, and his first pop-up line is about the day.
+  const holidayLine = useRef<string | null>(null);
+  holidayLine.current = holiday.popLine;
+  const questions = holiday.question ? [holiday.question, ...questionsFor(pathname)] : questionsFor(pathname);
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
@@ -96,7 +102,8 @@ export function Copilot() {
     setBubble(false);
     const timers = [
       window.setTimeout(() => {
-        setPopLine(POP_LINES[pops.current++ % POP_LINES.length]);
+        const lines = holidayLine.current ? [holidayLine.current, ...POP_LINES] : POP_LINES;
+        setPopLine(lines[pops.current++ % lines.length]);
         setPopped(true);
         setBubble(true);
         playSound("boing", { fromGesture: false });
@@ -146,8 +153,9 @@ export function Copilot() {
     }
     push({ from: "user", text });
 
-    const faq = text === "/help" ? null : findAnswer(text);
-    const answer = text === "/help" ? HELP_ANSWER : faq?.answer ?? FALLBACK_ANSWER;
+    const seasonal = text === "/help" ? null : holiday.answer(text);
+    const faq = text === "/help" || seasonal ? null : findAnswer(text);
+    const answer = text === "/help" ? HELP_ANSWER : seasonal ?? faq?.answer ?? FALLBACK_ANSWER;
     setTyping(true);
     setTimeout(() => {
       setTyping(false);
@@ -179,21 +187,20 @@ export function Copilot() {
         }`}
       >
         <span
-          className={`pointer-events-none absolute bottom-[78%] right-[70%] whitespace-nowrap rounded-2xl rounded-br-sm px-3 py-2 text-xs font-semibold shadow-lg transition-all duration-300 ${
+          className={`pointer-events-none absolute bottom-[78%] right-[70%] whitespace-nowrap rounded-2xl rounded-br-sm py-2 pl-3 pr-6 text-xs font-semibold shadow-lg transition-all duration-300 ${
             bubble && popped && !open ? "translate-y-0 scale-100 opacity-100 delay-200" : "translate-y-2 scale-90 opacity-0"
           }`}
           style={{ border: "1px solid var(--border-hov)", background: "var(--bg-card)", color: "var(--text-1)" }}
         >
           {popLine}
         </span>
-        <img
+        <AdengSprite
           key={popped && !open ? `up-${pathname}` : "down"}
-          src="/copilot/adeng.webp"
-          alt=""
+          theme={holiday.active?.theme}
+          animate={popped && !open}
           width={96}
           height={142}
-          draggable={false}
-          className={`w-full select-none drop-shadow-[0_8px_18px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:-translate-y-1 ${
+          className={`w-full drop-shadow-[0_8px_18px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:-translate-y-1 ${
             popped && !open ? "adeng-jump" : ""
           }`}
         />
@@ -226,7 +233,7 @@ export function Copilot() {
 
           <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 pb-4 pt-3 text-sm leading-relaxed">
             <div className="flex flex-col items-center">
-              <img src="/copilot/adeng.webp" alt="" className="h-14 w-auto drop-shadow-md" />
+              <AdengSprite theme={holiday.active?.theme} className="h-14 drop-shadow-md" imgClassName="h-full w-auto" />
               <pre
                 aria-label="Adeng"
                 className="adeng-title text-gradient mt-3 text-[7.5px] leading-[1.05]"
